@@ -1,0 +1,160 @@
+{
+  "slug": "auli-chopta-rishikesh",
+  "title": "Auli – Chopta – Rishikesh",
+  "shortTitle": "Auli · Chopta · Rishikesh",
+  "region": "uttarakhand",
+  "location": "Joshimath, Chopta & Rishikesh, Uttarakhand",
+  "summary": "An eight-day Uttarakhand backpacking trip from Delhi: the chair lift to Auli, campsites at Chopta, the Tungnath and Chandrashila trek, Deoria Tal, and river rafting and the Ganga Aarti in Rishikesh.",
+  "duration": { "label": "7 Nights / 8 Days", "days": 8, "nights": 7 },
+  "startEnd": "Delhi to Delhi",
+  "maxAltitude": "12,110 ft (Chandrashila, as stated in brochure)",
+  "highlights": [
+    "Chair lift ride to Auli",
+    "Tungnath temple and Chandrashila summit",
+    "Deoria Tal and its Chaukhamba reflections",
+    "River rafting and Ganga Aarti in Rishikesh"
+  ],
+  "departures": [],
+  "pickup": { "point": "Botanical Garden Metro Station", "time": "8:30 PM (tentative)" },
+  "pricing": {
+    "basis": "Delhi to Delhi",
+    "currency": "INR",
+    "options": [
+      { "label": "Triple occupancy", "price": 19000, "originalPrice": 21500, "tag": "Offer price", "gst": "+ 5% GST", "unit": "per person" },
+      { "label": "Double occupancy", "price": 20500, "originalPrice": 23500, "tag": "Offer price", "gst": "+ 5% GST", "unit": "per person" }
+    ],
+    "bookingAmount": 3000
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Delhi to Joshimath",
+      "meta": "505 km",
+      "points": [
+        "The group will assemble at the pick-up point at 8:30 PM (tentative).",
+        "After a brief introduction by the Trip Captain, we head towards Joshimath — a gateway to several Himalayan pilgrimage sites, trekking trails and mountain expeditions.",
+        "We start our overnight journey from Delhi to Joshimath."
+      ],
+      "notes": ["The pickup point will be Botanical Garden Metro Station."]
+    },
+    {
+      "day": 2,
+      "title": "Joshimath Arrival | Leisure Day",
+      "points": [
+        "Travelling to Joshimath along the Badrinath road, we see the Ganga's four sacred confluences: Devprayag, Rudraprayag, Karnaprayag and Nandaprayag, with the Alaknanda river alongside.",
+        "Upon arrival at Joshimath, we check into our hotel. The rest of the day is at leisure.",
+        "Dinner followed by an overnight stay in Joshimath."
+      ],
+      "notes": [
+        "Standard check-in time is 01:00 PM. If we arrive early, common washrooms and a shared area are available for freshening up and storing luggage.",
+        "Highlight of the day: views of the Ganga's sacred confluences and the mountain bliss of Joshimath."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Joshimath to Auli to Joshimath",
+      "meta": "12 km",
+      "points": [
+        "After an early breakfast, we head towards Auli, a Himalayan ski resort overlooked by the Nanda Devi and Nar Parvat mountains.",
+        "At the Auli chair car station, we explore the snow-clad mountains by chair car (in case of snowfall, we use a local cab to reach the station).",
+        "After exploring Auli, we head back to Joshimath for dinner and an overnight stay."
+      ],
+      "notes": ["Highlight of the day: chair lift ride to Auli.", "In case of heavy snowfall, local transport may not reach the Auli chair station; in that case we will walk."]
+    },
+    {
+      "day": 4,
+      "title": "Joshimath to Chopta",
+      "meta": "145 km",
+      "points": [
+        "After an early breakfast, we head towards Chopta, another hidden gem of Uttarakhand.",
+        "Upon arrival, we check into our campsites at Chopta, with some snacks on arrival.",
+        "Dinner followed by an overnight stay in Chopta."
+      ],
+      "notes": ["Highlight of the day: the journey to Chopta."]
+    },
+    {
+      "day": 5,
+      "title": "Trek to Tungnath Temple",
+      "meta": "4 km",
+      "points": [
+        "After an early breakfast, we set out on the Tungnath trek.",
+        "Tungnath sits at 12,106 ft and is home to the highest Shiva temple in the world. We pay our respects before continuing toward the Chandrashila summit.",
+        "At 12,110 ft, the summit of Chandrashila offers views of Nanda Devi, Trisul, Kedar Peak, Bandarpunch and the Chaukhamba peaks.",
+        "We make our way back to the campsite for dinner and a night in our camps at Chopta."
+      ],
+      "notes": ["The trek to Chandrashila depends on the weather and is subject to change.", "Highlight of the day: Tungnath Temple and the Chandrashila summit."]
+    },
+    {
+      "day": 6,
+      "title": "Deoria Tal Trek and Proceed to Rishikesh",
+      "meta": "4 km",
+      "points": [
+        "After breakfast, we check out of our campsites and drive to Sari Village, then trek to Deoria Tal — a pristine lake known for reflections of the Chaukhamba peaks.",
+        "We reach Rishikesh, the Yoga Capital of India, by evening and check into our accommodation.",
+        "Dinner followed by an overnight stay in Rishikesh."
+      ],
+      "notes": ["Highlight of the day: Deoria Tal trek."]
+    },
+    {
+      "day": 7,
+      "title": "Rafting and Rishikesh Sightseeing | Overnight Journey to Delhi",
+      "points": [
+        "After breakfast and check-out, get ready for a rafting session on the Ganga.",
+        "After lunch, we explore Ram Jhula and Janki Setu, and at sunset take part in the Ganga Aarti.",
+        "We then embark on an overnight journey to Delhi."
+      ],
+      "notes": ["Standard check-out time is 11:00 AM.", "Highlight of the day: river rafting and Rishikesh sightseeing."]
+    },
+    {
+      "day": 8,
+      "title": "Arrival in Delhi | Tour Ends",
+      "points": ["We arrive in Delhi by early morning and bid farewell to one another."],
+      "notes": ["Please book your return flight on this day after consulting with your salesperson."]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "Accommodation on a sharing basis as per the itinerary." },
+    { "label": "Transportation", "text": "Surface transfer via Tempo Traveller / Innova." },
+    { "label": "Meal plan", "text": "MAPI plan (veg), 11 meals in total: 1 on Day 2 (D), 2 on Day 3 (B+D), 2 on Day 4 (B+D), 3 on Day 5 (B+L+D), 2 on Day 6 (B+D), 1 on Day 7 (B)." },
+    { "label": "Sightseeing", "text": "Sightseeing as per the itinerary." },
+    { "label": "Trek", "text": "Packed lunch for the Tungnath trek and entry fees at Tungnath." },
+    { "label": "Snacks", "text": "Snacks on Day 4 (veg only)." },
+    { "label": "Rafting", "text": "River rafting in Rishikesh." },
+    { "label": "Trip captain", "text": "The trip captain will be present at all times during the tour." },
+    { "label": "Taxes & permits", "text": "Toll taxes, parking charges, driver allowances and all necessary permits." },
+    { "label": "Safety", "text": "First-aid kits." }
+  ],
+  "exclusions": [
+    "5% GST.",
+    "Early check-in (before 1:00 PM) and late check-out (after 11:00 AM) at the hotel.",
+    "Any additional expenses of a personal nature.",
+    "Any entry tickets at exploration sites.",
+    "Additional accommodation / food costs incurred due to any delay in travel.",
+    "Any lunch and other meals not mentioned in package inclusions.",
+    "Any other services not specified above in inclusions."
+  ],
+  "policies": [],
+  "images": {
+    "cover": "/images/packages/auli-chopta-rishikesh/cover.webp",
+    "gallery": [
+      "/images/packages/auli-chopta-rishikesh/1.webp",
+      "/images/packages/auli-chopta-rishikesh/2.webp",
+      "/images/packages/auli-chopta-rishikesh/3.webp",
+      "/images/packages/auli-chopta-rishikesh/4.webp",
+      "/images/packages/auli-chopta-rishikesh/5.webp",
+      "/images/packages/auli-chopta-rishikesh/6.webp",
+      "/images/packages/auli-chopta-rishikesh/7.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-auli-chopta-rishikesh.pdf",
+  "map": { "coords": [79.565, 30.53] },
+  "featured": true,
+  "order": 4,
+  "source": { "file": "Auli - Chopta - Rishikesh.pdf.pdf", "pages": 13 },
+  "reviewNotes": [
+    "Day 3 distance is 90 km in the brief itinerary and 12 km in the detailed itinerary.",
+    "Chandrashila is stated as 12,110 ft (commonly cited ~13,000 ft) — confirm.",
+    "Pages carry a different operator's logo ('No Limits Just Peaks').",
+    "No departure dates in the brochure."
+  ]
+}

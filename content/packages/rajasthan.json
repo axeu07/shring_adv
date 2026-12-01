@@ -1,0 +1,159 @@
+{
+  "slug": "rajasthan",
+  "title": "Rajasthan Trip",
+  "shortTitle": "Rajasthan",
+  "region": "rajasthan",
+  "location": "Jaipur · Udaipur · Jodhpur · Jaisalmer",
+  "summary": "Eight days through royal Rajasthan from Jaipur — Amer Fort and Hawa Mahal, the lakes and palaces of Udaipur, Kumbhalgarh and Mehrangarh, a Jodhpur food tour, and a night of desert camping on the Sam Sand Dunes.",
+  "duration": { "label": "7 Nights / 8 Days", "days": 8, "nights": 7 },
+  "startEnd": "Jaipur to Jaipur",
+  "highlights": [
+    "Amer Fort and Hawa Mahal",
+    "City Palace, Sajjangarh and Lake Pichola in Udaipur",
+    "Kumbhalgarh, Mehrangarh and a Jodhpur food tour",
+    "Sam Sand Dunes, camel safari and desert camping"
+  ],
+  "departures": [],
+  "pickup": { "point": "Our hotel at Jaipur", "time": "Arrival 9:00 AM" },
+  "pricing": {
+    "basis": "Jaipur to Jaipur · Tempo Traveller",
+    "currency": "INR",
+    "options": [
+      { "label": "Triple occupancy", "price": 30000, "originalPrice": 34500, "tag": "Special batch price", "gst": "+ 5% GST", "unit": "per person" },
+      { "label": "Double occupancy", "price": 32000, "originalPrice": 37000, "tag": "Special batch price", "gst": "+ 5% GST", "unit": "per person" }
+    ],
+    "bookingAmount": 3000,
+    "notes": ["Pickup and drop-off from Delhi via Volvo can be arranged at an additional cost."]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Jaipur Arrival | Amer Fort | Hawa Mahal | Local Market",
+      "points": [
+        "Arrive in Jaipur and check into the hotel, where you meet your trip captain for a briefing.",
+        "We explore the Pink City, starting with Amer Fort — built with red sandstone and marble, set atop a hill with panoramic views of Maota Lake.",
+        "Next, Hawa Mahal, the iconic 'Palace of Winds', known for its honeycomb windows.",
+        "In the evening, a leisurely walk through Jaipur's local markets, famous for handicrafts, juttis and colourful textiles.",
+        "Dinner followed by an overnight stay in Jaipur."
+      ],
+      "notes": ["Arrival time is 9:00 AM and the meeting point is our hotel at Jaipur.", "Standard check-in time is 01:00 PM."]
+    },
+    {
+      "day": 2,
+      "title": "Jaipur to Udaipur | Lake Pichola",
+      "meta": "390 km · Lake Pichola if time permits",
+      "points": [
+        "After an early breakfast, we begin our journey to Udaipur, the City of Lakes.",
+        "Upon arrival, we check into our hotel. If time permits, we visit Lake Pichola in the evening, with views of ghats, palaces and the City Palace.",
+        "Dinner followed by an overnight stay in Udaipur."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Udaipur Sightseeing | City Palace | Sajjangarh Fort | Lake Pichola",
+      "points": [
+        "After breakfast, a full-day Udaipur sightseeing tour.",
+        "We begin with the City Palace overlooking Lake Pichola, blending Rajasthani and Mughal styles.",
+        "Then Sajjangarh Fort (Monsoon Palace), perched on a hilltop with a panoramic view of the city and lakes.",
+        "If we missed Lake Pichola the previous evening, we explore it today.",
+        "Dinner followed by an overnight stay in Udaipur."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Udaipur to Jodhpur via Haldighati & Kumbhalgarh Fort",
+      "meta": "250 km",
+      "points": [
+        "Post breakfast, we check out and start our journey to Jodhpur, the Blue City.",
+        "En route, we visit Haldighati and the Maharana Pratap Museum.",
+        "We then explore Kumbhalgarh Fort, known for having the second-longest wall in the world after the Great Wall of China — a UNESCO World Heritage Site surrounded by the Aravallis.",
+        "Dinner followed by an overnight stay in Jodhpur."
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Jodhpur Sightseeing & Food Tour",
+      "points": [
+        "After breakfast, we explore Jodhpur's royal landmarks, starting with Mehrangarh Fort.",
+        "We then visit Jaswant Thada, a marble cenotaph often called the Taj Mahal of Marwar.",
+        "Later, Umaid Bhawan Palace, still partially used as a royal residence and a luxury hotel.",
+        "In the evening, the Clock Tower (Ghanta Ghar) market and a local food tour — mirchi vada, mawa kachori, samosas and lassi.",
+        "Dinner followed by an overnight stay in Jodhpur."
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Jodhpur to Jaisalmer",
+      "meta": "280 km",
+      "points": [
+        "After an early breakfast, we head to Jaisalmer, the Golden City in the heart of the Thar Desert.",
+        "We check in to our swiss campsite.",
+        "Afterwards, the Sam Sand Dunes for a desert safari, camel rides and cultural shows by Rajasthani folk groups.",
+        "As dusk settles, desert camping under starry skies. Dinner followed by an overnight stay in Jaisalmer."
+      ],
+      "notes": ["If time constraints prevent the desert safari in the evening, it will be done early the next morning."]
+    },
+    {
+      "day": 7,
+      "title": "Jaisalmer Sightseeing | Overnight Travel to Jaipur via Jodhpur",
+      "points": [
+        "Post breakfast, we explore Jaisalmer, beginning with Kuldhara, an abandoned 13th-century village.",
+        "Next, Jaisalmer Fort, one of the few 'living forts' in the world, and Patwon Ki Haveli, a cluster of five carved havelis.",
+        "Our final stop is Gadisar Lake at sunset.",
+        "In the evening, we begin our overnight journey back to Jaipur via Jodhpur."
+      ],
+      "notes": ["Standard check-out time is 11:00 AM."]
+    },
+    {
+      "day": 8,
+      "title": "Arrival in Jaipur | Trip Ends",
+      "points": ["We arrive in Jaipur in the early morning and bid goodbye to fellow travellers."],
+      "notes": ["Please coordinate with your travel consultant before booking your departure tickets.", "Pickup and drop-off from Delhi via Volvo can be arranged at an additional cost."]
+    }
+  ],
+  "inclusions": [
+    { "label": "Transportation", "text": "Tempo Traveller for Jaipur to Jaipur transportation." },
+    { "label": "Accommodation", "text": "Accommodation on a sharing basis as per the itinerary." },
+    { "label": "Meal plan", "text": "MAP plan, 12 meals in total: 1 on Day 1 (D), 2 each on Days 2–6 (B+D) and 1 on Day 7 (B). Rajasthani dinner on Day 6." },
+    { "label": "Experiences", "text": "Rajasthani cultural programme, camel safari and jeep safari in Jaisalmer; food tour in Jodhpur; complimentary evening snacks in Jaisalmer (veg)." },
+    { "label": "Trip captain", "text": "The trip captain will be present at all times during the tour." },
+    { "label": "Sightseeing & guides", "text": "Sightseeing as per the itinerary, with local guides at Amber Palace, City Palace, Kumbhalgarh Fort, Mehrangarh Fort, Jaisalmer Fort and Umaid Bhawan Palace." },
+    { "label": "Taxes & permits", "text": "All kinds of permits, driver allowance, toll taxes, parking charges, state and other taxes." },
+    { "label": "Safety", "text": "First-aid kits." }
+  ],
+  "exclusions": [
+    "5% GST.",
+    "Early check-in (before 1:00 PM) and late check-out (after 11:00 AM) at the hotel.",
+    "Any additional expenses of a personal nature.",
+    "Additional accommodation / food costs incurred due to any delayed travel.",
+    "Any lunch and other meals not mentioned in package inclusions.",
+    "Any airfare / rail fare other than what is mentioned in inclusions, or any other type of transportation.",
+    "Monument entry fees during sightseeing.",
+    "Additional costs due to flight cancellations, landslides, roadblocks and other natural calamities.",
+    "Any other services not specified above in inclusions."
+  ],
+  "policies": ["rajasthan-handbook"],
+  "images": {
+    "cover": "/images/packages/rajasthan/cover.webp",
+    "gallery": [
+      "/images/packages/rajasthan/1.webp",
+      "/images/packages/rajasthan/2.webp",
+      "/images/packages/rajasthan/3.webp",
+      "/images/packages/rajasthan/4.webp",
+      "/images/packages/rajasthan/5.webp",
+      "/images/packages/rajasthan/6.webp",
+      "/images/packages/rajasthan/7.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-rajasthan.pdf",
+  "map": { "coords": [75.79, 26.91] },
+  "featured": true,
+  "order": 9,
+  "source": { "file": "Rajasthan Trip.pdf.pdf", "pages": 16 },
+  "reviewNotes": [
+    "The brief itinerary header lists 'Jaipur · Udaipur · Jaisalmer' (omits Jodhpur).",
+    "Day 8 note refers to a 'JW Travel Consultant' — shown on the site as 'your travel consultant'.",
+    "Pages carry a different operator's logo ('No Limits Just Peaks').",
+    "No departure dates in the brochure."
+  ]
+}

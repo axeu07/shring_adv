@@ -1,0 +1,150 @@
+{
+  "slug": "kauri-pass",
+  "title": "Kauri Pass Trek",
+  "shortTitle": "Kauri Pass",
+  "region": "uttarakhand",
+  "location": "Joshimath, Uttarakhand",
+  "summary": "The Winter Wonderland — six days from Rishikesh to Joshimath and Tugasi village, through Himalayan hamlets to the Guling and Khullara camps, and a sunrise crossing of Kuari Pass with views of Chaukhamba, Nilkantha and Nanda Devi.",
+  "duration": { "label": "6 Days", "days": 6 },
+  "startEnd": "Rishikesh to Rishikesh",
+  "bestSeason": "December – March",
+  "highlights": [
+    "Sunrise on Kuari Pass",
+    "Chaukhamba Massif, Nilkantha and Nanda Devi peaks",
+    "Starry skies over Khullara base camp",
+    "Tiny Himalayan hamlets on the trail from Tugasi"
+  ],
+  "departures": [],
+  "pickup": { "point": "Natraj Chowk / Tapovan Chowk", "time": "6.30 AM (tentative)" },
+  "dropoff": { "time": "07:00 PM", "note": "It is recommended to book your return bus after 10:00 PM." },
+  "pricing": {
+    "basis": "Offer price for triple/quad occupancy",
+    "currency": "INR",
+    "options": [
+      { "label": "Joshimath / Pipalkoti to Joshimath / Pipalkoti", "price": 7500, "originalPrice": 9000, "gst": "+ 5% GST", "unit": "per person" },
+      { "label": "Rishikesh to Rishikesh", "price": 9500, "originalPrice": 11000, "gst": "+ 5% GST", "unit": "per person" }
+    ],
+    "bookingAmount": 1000,
+    "addons": [{ "label": "Backpack offloading (entire programme)", "price": 1400 }]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Rishikesh to Joshimath / Pipalkoti",
+      "meta": "254 km · 10 hours drive",
+      "stay": "Homestay",
+      "points": [
+        "The group will assemble at the pickup point at 06:00 AM.",
+        "Upon reaching Joshimath/Pipalkoti, we check into our designated homestays. The rest of the day is at leisure.",
+        "Dinner will be served in the evening followed by an overnight stay."
+      ],
+      "notes": ["Pickup point: Natraj Chowk / Tapovan Chowk. Timing: 6.30 AM (tentative)."]
+    },
+    {
+      "day": 2,
+      "title": "Drive to Tugasi | Trek to Guling",
+      "meta": "14 km, 45 min drive · 4 km, 5 hrs trek",
+      "stay": "Campstay",
+      "points": [
+        "After an early breakfast, we head out for Tugasi Village.",
+        "From Tugasi, roads give way to dirt trails through tiny Himalayan hamlets, then green canopies as we near Guling, our campsite.",
+        "Upon reaching Guling, we have lunch. The rest of the day is at leisure.",
+        "In the evening, ground bonding activities followed by dinner and an overnight stay in camps."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Trek from Guling to Khullara",
+      "meta": "6 km · 7 hrs",
+      "stay": "Campstay",
+      "points": [
+        "After an early breakfast, you will be given the necessary instructions regarding the trekking trails.",
+        "We trek from Guling to Khullara, with a packed lunch en route, and check into our campsite at Khullara base in the evening.",
+        "The rest of the day is at leisure. As dusk falls, you'll see the magical starry skies above.",
+        "Dinner followed by an overnight stay at Khullara base camp."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Trek to Kuari Pass | Back to Khullara",
+      "meta": "6 km · 7 hrs",
+      "points": [
+        "Post breakfast, a short briefing on the rest of the trek.",
+        "We trek to Kuari Pass and watch the sun rise over the great Himalayan ranges, with glimpses of the Chaukhamba Massif, Nilkantha and Nanda Devi peaks and many more.",
+        "After time at the summit, we descend to the Khullara basecamp.",
+        "Dinner followed by an overnight stay in tents at Khullara."
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Trek from Khullara to Tugasi | Drive to Joshimath / Pipalkoti",
+      "meta": "12 km, 6 hrs · 14 km, 45 min drive",
+      "stay": "Homestay",
+      "points": [
+        "After an early breakfast and a short briefing, we trek from Khullara to Tugasi Village with a packed lunch en route.",
+        "From Tugasi, we drive to Joshimath / Pipalkoti.",
+        "Check in to our designated homestay for dinner and the night."
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Drive from Joshimath / Pipalkoti to Rishikesh",
+      "meta": "254 km · 10 hrs drive",
+      "points": [
+        "Post breakfast, we check out of our accommodations.",
+        "We drive to Rishikesh, with views of the Prayags — Devprayag, Rudraprayag and Karnaprayag.",
+        "In Rishikesh, the group disperses with fond memories. End of tour."
+      ],
+      "notes": ["Drop-off timing: 07:00 PM. It is recommended to book your return bus after 10:00 PM."]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "2 nights in a hotel / homestay on a triple/quad sharing basis and 3 nights tented accommodation on a triple sharing basis." },
+    { "label": "Transportation", "text": "Surface transfer Rishikesh – Joshimath / Pipalkoti – Rishikesh by Sumo / Bolero / Tempo Traveller (depends on the number of travellers). If you choose the Joshimath / Pipalkoti to Joshimath / Pipalkoti package, transportation between Rishikesh and Joshimath / Pipalkoti is not included." },
+    { "label": "Meals", "text": "All meals from Day 1 dinner to Day 6 morning tea. Simple, nutritious vegetarian food on all days of the trek." },
+    { "label": "Snacks", "text": "Morning / evening tea or coffee with light snacks." },
+    { "label": "Camping logistics", "text": "Trekking tent, sleeping bags, mattresses, dining tent, kitchen tent and toilet tent." },
+    { "label": "Permits", "text": "All necessary fees and permits (for Indians)." },
+    { "label": "Trek leader", "text": "Qualified and experienced trek leader and support staff." },
+    { "label": "Trekking equipment", "text": "Gaiters, micro spikes and rope if required." },
+    { "label": "Safety equipment", "text": "Walkie-talkie, basic first-aid kit with oximeter, blood pressure monitor and oxygen cylinder." },
+    { "label": "Guide ratio", "text": "Local experienced guide (depends on the group size)." },
+    { "label": "Others", "text": "Cloak room facility available at base camp for extra luggage." }
+  ],
+  "exclusions": [
+    "5% GST.",
+    "Any expenses of a personal nature.",
+    "Meals during transit.",
+    "Insurance of any kind.",
+    "Unscheduled delay due to landslide.",
+    "Cost escalation due to \"Force Majeure and Evacuation charges\".",
+    "Anything not mentioned explicitly in the above programme."
+  ],
+  "exclusionNotes": [
+    "You can apply for travel insurance prior to the trek.",
+    "Bag offloading cost is Rs 1,400 (maximum weight should not be more than 10 kg).",
+    "Documents required: a medical certificate and ID proof are required for the forest permits."
+  ],
+  "policies": ["trek-guidelines"],
+  "packingList": "trek-standard",
+  "images": {
+    "cover": "/images/packages/kauri-pass/cover.webp",
+    "gallery": [
+      "/images/packages/kauri-pass/1.webp",
+      "/images/packages/kauri-pass/2.webp",
+      "/images/packages/kauri-pass/3.webp",
+      "/images/packages/kauri-pass/4.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-kauri-pass.pdf",
+  "map": { "coords": [79.69, 30.49] },
+  "featured": true,
+  "order": 8,
+  "source": { "file": "Kauri Pass Trek.pdf", "pages": 15 },
+  "reviewNotes": [
+    "Spelled 'Kauri Pass' on the cover and 'Kuari Pass' in the itinerary.",
+    "Day 6 is 254 km in the detailed itinerary and 250 km in the brief itinerary.",
+    "Pages carry a different operator's logo ('No Limits Just Peaks').",
+    "Altitude and difficulty grade are not stated."
+  ]
+}

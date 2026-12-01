@@ -1,0 +1,143 @@
+{
+  "slug": "har-ki-dun",
+  "title": "Har Ki Dun Trek",
+  "shortTitle": "Har Ki Dun",
+  "region": "uttarakhand",
+  "location": "Sankri, Uttarkashi, Uttarakhand",
+  "summary": "Seven days from Dehradun into the Har Ki Dun valley — through forests of chestnut, chinar, walnut and willow, past Osla village and the Supin river, to the meadows beneath the Swargarohini peaks.",
+  "duration": { "label": "6 Nights / 7 Days", "days": 7, "nights": 6 },
+  "startEnd": "Dehradun to Dehradun",
+  "highlights": [
+    "First view of Har Ki Dun valley from Kalkatti Dhar",
+    "Swargarohini peaks at sunrise",
+    "Osla village and the Supin river",
+    "Meadows and cascading waterfalls"
+  ],
+  "departures": [],
+  "pickup": { "point": "Dehradun Railway Station (tentative)", "time": "06:00 AM" },
+  "pricing": {
+    "basis": "Dehradun to Dehradun",
+    "currency": "INR",
+    "options": [{ "label": "Per person", "price": 11000, "unit": "per person" }],
+    "addons": [{ "label": "Backpack offloading (entire programme)", "price": 1500 }]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Drive from Dehradun to Sankri Base Village",
+      "meta": "198 km · 8 hours drive",
+      "points": [
+        "The group will assemble at the pickup point at 06:00 AM.",
+        "We drive towards Sankri village, the base camp for the Har Ki Dun Trek.",
+        "Upon reaching Sankri, we check in to our designated homestay. The rest of the day is at leisure.",
+        "In the evening, dinner followed by an overnight stay in Sankri Village."
+      ],
+      "notes": ["The pickup point will be Dehradun Railway Station (tentative)."]
+    },
+    {
+      "day": 2,
+      "title": "Sankri to Pauni Garaat",
+      "meta": "10 km trek · 1 hour drive",
+      "points": [
+        "After breakfast, we head towards Taluka, the starting point of the trek.",
+        "After the drive to Taluka, we start our trek to Pauni Garaat through thick forests of chestnuts, chinars, walnuts and willows, with cascading waterfalls along the way.",
+        "We reach the base camp in time to see the sun set over the valley.",
+        "Dinner followed by an overnight stay at Pauni Garaat basecamp."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Trek from Pauni Garaat to Kalkatiyadhaar",
+      "meta": "8 km · 4 hours",
+      "points": [
+        "After morning tea and breakfast, we start our trek towards Har Ki Dun valley.",
+        "We pass through Osla village. After crossing the bridge over the Supin river, the trail reaches a ridge named Kalkatti Dhar — your first view of Har Ki Dun valley.",
+        "The trail passes through lush green meadows before reaching our campsite.",
+        "Dinner followed by an overnight stay in camps at Kalkatiyadhaar."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Kalkatiyadhaar to Har Ki Dun | Back to Kalkatiyadhaar",
+      "meta": "14 km · 7 hours",
+      "points": [
+        "Wake up to the view of the Swargarohini peaks and have breakfast.",
+        "The trail runs through lush green meadows and past waterfalls before reaching Har Ki Dun valley.",
+        "After a few peaceful moments in the valley, we head back to the campsite.",
+        "Dinner followed by an overnight stay in tents."
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Trek from Kalkatiyadhaar to Pauni Garaat via Seema",
+      "meta": "8 km · 4 hours",
+      "points": [
+        "After early morning tea, we start our descent to the Pauni Garaat campsite.",
+        "The rest of the day is at leisure.",
+        "Dinner followed by an overnight stay at the basecamp."
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Trek from Pauni Garaat to Taluka | Drive to Sankri",
+      "meta": "10 km trek · 1 hour drive",
+      "points": [
+        "After breakfast and morning tea, we follow the same trails back.",
+        "From Taluka, we drive to Sankri for the last few hours of the trek.",
+        "Check in to our designated homestays. Dinner followed by an overnight stay in Sankri."
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Drive from Sankri to Dehradun",
+      "meta": "198 km · 8 hours drive",
+      "points": [
+        "After breakfast, we start our return journey to Dehradun.",
+        "We reach Dehradun in the afternoon, where the group disperses with fond memories. End of tour."
+      ]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "1 night in a hotel / homestay on a triple sharing basis. 3 nights in a tent on a triple sharing basis." },
+    { "label": "Transportation", "text": "Surface transfer Dehradun – Sankri – Dehradun by Sumo / Bolero / Tempo Traveller (depends on the number of travellers)." },
+    { "label": "Meals", "text": "All meals from Day 1 dinner to Day 5 lunch. Simple, nutritious vegetarian food on all days of the trek." },
+    { "label": "Snacks", "text": "Morning / evening tea or coffee with snacks and soup while on the trek." },
+    { "label": "Camping logistics", "text": "Tent, sleeping bags, mattresses, dining tent, toilet tent." },
+    { "label": "Trek leader", "text": "Qualified and experienced trek leader and support staff." },
+    { "label": "Permits", "text": "All necessary fees and permits." },
+    { "label": "Safety equipment", "text": "Basic first-aid kit with oximeter and oxygen cylinder." },
+    { "label": "Guide ratio", "text": "1:10" }
+  ],
+  "exclusions": [
+    "Any expenses of a personal nature.",
+    "Meals during transit.",
+    "Insurance of any kind.",
+    "Unscheduled delay due to landslide.",
+    "Cost escalation due to \"Force Majeure and Evacuation charges\".",
+    "Anything not mentioned explicitly in the above programme."
+  ],
+  "exclusionNotes": ["You can apply for travel insurance prior to the trek."],
+  "policies": ["cancellation", "terms"],
+  "packingList": "har-ki-dun",
+  "images": {
+    "cover": "/images/packages/har-ki-dun/cover.webp",
+    "gallery": [
+      "/images/packages/har-ki-dun/1.webp",
+      "/images/packages/har-ki-dun/2.webp",
+      "/images/packages/har-ki-dun/3.webp",
+      "/images/packages/har-ki-dun/4.webp",
+      "/images/packages/har-ki-dun/5.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-har-ki-dun.pdf",
+  "map": { "coords": [78.42, 31.15] },
+  "featured": true,
+  "order": 7,
+  "source": { "file": "Har Ki Dun Trek .pdf", "pages": 14 },
+  "reviewNotes": [
+    "Inclusions list 1 hotel night + 3 tent nights (4 nights) and meals to Day 5 lunch, but the itinerary is 6 nights / 7 days.",
+    "GST is not mentioned on the costing page.",
+    "The booking page lists a personal bank account and UPI numbers — intentionally not published on the website.",
+    "No booking amount, departure dates, altitude or difficulty grade in the brochure."
+  ]
+}

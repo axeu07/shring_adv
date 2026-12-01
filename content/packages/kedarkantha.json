@@ -1,0 +1,141 @@
+{
+  "slug": "kedarkantha",
+  "title": "Kedarkantha Trek",
+  "shortTitle": "Kedarkantha",
+  "region": "uttarakhand",
+  "location": "Sankri, Uttarakhand",
+  "summary": "A five-day winter trek from Dehradun to Sankri and up to the Kedarkantha summit, camping at Juda Ka Taal and Kedarkantha Base Camp, with a 360-degree view of the Himalaya from the top.",
+  "duration": { "label": "5 Days", "days": 5 },
+  "startEnd": "Dehradun to Dehradun",
+  "maxAltitude": "12,500 ft",
+  "highlights": [
+    "Summit sunrise on Kedarkantha",
+    "360° views of Gangotri, Swargarohini, Banderpooch and Kinner Kailash",
+    "Pine forests and the Swargarohini massif on the way to Juda Ka Taal",
+    "Camps at Juda Ka Taal and Kedarkantha Base Camp"
+  ],
+  "departures": [{ "date": "10 December", "note": "Printed on the brochure cover — year not specified." }],
+  "pickup": { "point": "Dehradun Railway Station (tentative)", "time": "6.30 AM (tentative)" },
+  "dropoff": { "time": "10.00 PM", "note": "It is recommended to book your return bus after 11.00 PM." },
+  "pricing": {
+    "basis": "Dehradun to Dehradun",
+    "currency": "INR",
+    "options": [
+      { "label": "Triple occupancy", "price": 5500, "originalPrice": 7500, "tag": "Early bird offer", "unit": "per person" }
+    ],
+    "bookingAmount": 999,
+    "addons": [{ "label": "Backpack offloading (entire programme)", "price": 1000 }]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Drive from Dehradun to Sankri Base Village",
+      "meta": "198 km · 8 hours drive (approx.)",
+      "points": [
+        "The group will assemble at the pickup point at 06:00 AM.",
+        "We'll drive towards Sankri village, which is the base camp for the Kedarkantha Trek.",
+        "Upon reaching Sankri, we'll check in to our designated homestay. The rest of the day is at leisure and travellers are advised to rest.",
+        "In the evening, dinner will be served followed by an overnight stay in Sankri Village."
+      ],
+      "notes": ["The pickup point will be Dehradun Railway Station (tentative). Timing: 6.30 AM (tentative)."]
+    },
+    {
+      "day": 2,
+      "title": "Trek from Sankri to Juda Ka Taal",
+      "meta": "4 km · 4 hours trek",
+      "points": [
+        "After early morning breakfast, a small briefing session is conducted by the trek leader where all the necessary details about the rest of the day are shared.",
+        "We start our trekking journey through lush green forests of pine trees, with the Swargarohini Massif in the backdrop.",
+        "We reach Juda Ka Taal after five hours of trekking. Upon reaching our campsite, we will have lunch.",
+        "The rest of the day is at leisure. Dinner will be served in the evening followed by an overnight stay at Juda Ka Taal Campsite."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Juda Ka Taal to Kedarkantha Base Camp",
+      "meta": "3 km · 4 hours trek",
+      "points": [
+        "The day starts with morning tea followed by breakfast.",
+        "The trek leader will give you a briefing about the day before we proceed.",
+        "Afterwards, we start the trek towards the Kedarkantha Base Camp, which takes about 3–4 hours.",
+        "Upon reaching and checking into the campsite, we'll have a warm lunch.",
+        "The rest of the day is at leisure — snowball fights and other fun games.",
+        "Dinner at the campsite followed by an overnight stay at Kedarkantha Base Camp."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Trek to Kedarkantha Peak | Back to Juda Ka Taal",
+      "meta": "9 km · 8 hours trek",
+      "points": [
+        "We'll get up at 02:00 AM for an early start and trek up to the Kedarkantha Summit.",
+        "After reaching the summit, we'll enjoy the view from the top and witness the sunrise. Shortly afterwards, we head back to the Kedarkantha Base Camp.",
+        "Upon reaching, lunch will be served at the campsite.",
+        "It's the last night at the campsite, so we will have a farewell bash.",
+        "Overnight stay at Juda Ka Taal campsite."
+      ],
+      "notes": ["From the Kedarkantha top you get a 360-degree view of the Himalaya — peaks including Gangotri, Swargarohini, Banderpooch and Kinner Kailash."]
+    },
+    {
+      "day": 5,
+      "title": "Juda Ka Taal to Sankri | Back to Dehradun",
+      "meta": "8 km, 4 hours (approx.) · 8 hours drive",
+      "points": [
+        "After early morning breakfast, we'll head down towards Sankri Village from Juda Ka Taal.",
+        "Upon reaching Sankri, we'll freshen up at our designated hotel, and lunch will be provided.",
+        "Shortly afterwards, we'll proceed towards Dehradun (reaching by late evening).",
+        "The group will disassemble here, with a heart full of contentment and a mind full of memories."
+      ],
+      "notes": ["Drop-off timing: 10.00 PM. It is recommended to book your return bus after 11.00 PM."]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "1 night in a hotel / homestay on a triple/quad sharing basis. 3 nights in a tent on a triple sharing basis." },
+    { "label": "Transportation", "text": "Surface transfer Dehradun – Sankri – Dehradun by Sumo / Bolero / Tempo Traveller (depending on the number of travellers)." },
+    { "label": "Meals", "text": "All meals from Day 1 dinner to Day 5 lunch. Simple, nutritious vegetarian food on all days of the trek." },
+    { "label": "Snacks", "text": "Morning / evening tea or coffee with light snacks and soup while on the trek." },
+    { "label": "Camping logistics", "text": "Tent, sleeping bags, mattresses, dining tent, toilet tent." },
+    { "label": "Trek leader", "text": "Qualified and experienced trek leader and support staff." },
+    { "label": "Permits", "text": "All necessary fees and permits (for Indians)." },
+    { "label": "Trekking equipment", "text": "Gaiters, micro spikes and rope if required." },
+    { "label": "Safety equipment", "text": "Walkie-talkie, basic first-aid kit with oximeter, blood pressure monitor and oxygen cylinder." },
+    { "label": "Guide ratio", "text": "Local experienced guide (depends on the group size)." },
+    { "label": "Others", "text": "Cloak room facility available at base camp for extra luggage." }
+  ],
+  "exclusions": [
+    "Any expenses of a personal nature.",
+    "Meals during transit.",
+    "Any insurance of any kind.",
+    "Unscheduled delay due to landslide.",
+    "Cost escalation due to \"Force Majeure and Evacuation charges\".",
+    "Anything not mentioned explicitly in the above programme."
+  ],
+  "exclusionNotes": ["Bag offloading cost is Rs 1,200 (maximum weight should not be more than 10 kg)."],
+  "policies": ["trek-guidelines"],
+  "packingList": "trek-standard",
+  "images": {
+    "cover": "/images/packages/kedarkantha/cover.webp",
+    "gallery": [
+      "/images/packages/kedarkantha/1.webp",
+      "/images/packages/kedarkantha/2.webp",
+      "/images/packages/kedarkantha/3.webp",
+      "/images/packages/kedarkantha/4.webp",
+      "/images/packages/kedarkantha/5.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-kedarkantha.pdf",
+  "map": {
+    "coords": [78.171, 31.022],
+    "route": [[78.183, 31.075], [78.19, 31.064], [78.198, 31.055], [78.195, 31.046], [78.188, 31.038], [78.18, 31.03], [78.171, 31.022]]
+  },
+  "featured": true,
+  "order": 1,
+  "source": { "file": "Kedarkantha Trek pdf.pdf", "pages": 13 },
+  "reviewNotes": [
+    "Backpack offloading is INR 1,000 on the costing page but Rs 1,200 in the exclusions note.",
+    "Day 1 says assemble at 06:00 AM; the pickup note says 6.30 AM (tentative).",
+    "Day 5 distance is 4 km in the brief itinerary and 8 km in the detailed itinerary.",
+    "Departure date '10 December' has no year; the summit banner photo reads 2023-24.",
+    "Difficulty grade is not stated in the brochure."
+  ]
+}

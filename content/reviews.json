@@ -1,0 +1,37 @@
+{
+  "_note": "Client-supplied traveller videos (gallery/). Quotes are transcribed verbatim from on-screen text; trek labels only where visible in the video. Add `author`/`trek` once confirmed by the client.",
+  "videos": [
+    { "id": "review-02", "video": "/media/reviews/review-02.mp4", "poster": "/media/reviews/review-02.jpg", "author": "Ruchi", "trek": "Kedarkantha", "kind": "review" },
+    { "id": "review-01", "video": "/media/reviews/review-01.mp4", "poster": "/media/reviews/review-01.jpg", "trek": "Kedarkantha", "kind": "review" },
+    { "id": "review-03", "video": "/media/reviews/review-03.mp4", "poster": "/media/reviews/review-03.jpg", "trek": "Hampta Pass", "kind": "review" },
+    { "id": "review-05", "video": "/media/reviews/review-05.mp4", "poster": "/media/reviews/review-05.jpg", "kind": "review" },
+    { "id": "summit-02", "video": "/media/reviews/summit-02.mp4", "poster": "/media/reviews/summit-02.jpg", "trek": "Kedarkantha", "kind": "moment" },
+    { "id": "review-06", "video": "/media/reviews/review-06.mp4", "poster": "/media/reviews/review-06.jpg", "kind": "review" },
+    { "id": "review-04", "video": "/media/reviews/review-04.mp4", "poster": "/media/reviews/review-04.jpg", "trek": "Hampta Pass", "kind": "review" },
+    { "id": "review-07", "video": "/media/reviews/review-07.mp4", "poster": "/media/reviews/review-07.jpg", "kind": "review" },
+    { "id": "review-08", "video": "/media/reviews/review-08.mp4", "poster": "/media/reviews/review-08.jpg", "kind": "review" },
+    { "id": "summit-01", "video": "/media/reviews/summit-01.mp4", "poster": "/media/reviews/summit-01.jpg", "kind": "moment" }
+  ],
+  "quotes": [
+    {
+      "id": "ruchi-kedarkantha",
+      "author": "Ruchi",
+      "trek": "Kedarkantha",
+      "text": "The guides were really cooperative and helped us a lot, especially Pravesh Bhaiya, who helped me a lot while I was descending through the snow. His support was very helpful. That's all! I hope I do my next trek with them.",
+      "source": "review-02"
+    },
+    {
+      "id": "kedarkantha-summit",
+      "trek": "Kedarkantha",
+      "text": "We had the best experience throughout — the stay was amazing. The camp was amazing. The food was super… the guides, Ashish & Rakesh, they are super supportive. Throughout the trek, they have helped us a lot.",
+      "source": "review-01"
+    }
+  ],
+  "photos": [
+    { "src": "/images/gallery/safam-1.webp", "alt": "A large Shring group with the Indian flag and Kedarkantha Summit banner", "caption": "Kedarkantha summit" },
+    { "src": "/images/gallery/safam-2.webp", "alt": "Shring group with their banner in front of Tungnath temple", "caption": "Tungnath" },
+    { "src": "/images/gallery/safam-3.webp", "alt": "Trekkers holding a Chopta Chandrashila banner in the snow", "caption": "Chandrashila" },
+    { "src": "/images/gallery/safam-4.webp", "alt": "A trekker holding the Kedarkantha Summit banner at sunrise", "caption": "Kedarkantha" },
+    { "src": "/images/gallery/safam-5.webp", "alt": "The Shring group celebrating on the Kedarkantha summit at dawn", "caption": "Summit morning" }
+  ]
+}

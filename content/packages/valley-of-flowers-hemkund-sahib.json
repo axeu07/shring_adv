@@ -1,0 +1,142 @@
+{
+  "slug": "valley-of-flowers-hemkund-sahib",
+  "title": "Valley of Flowers & Hemkund Sahib Trek",
+  "shortTitle": "Valley of Flowers",
+  "region": "uttarakhand",
+  "location": "Ghangaria, Uttarakhand",
+  "summary": "Six days from Rishikesh along the Badrinath road to Ghangaria, with a full day in the Valley of Flowers National Park — home to more than 300 species of flowers — and a climb to Hemkund Sahib, the world's highest Gurudwara.",
+  "duration": { "label": "5 Nights / 6 Days", "days": 6, "nights": 5 },
+  "startEnd": "Rishikesh to Rishikesh",
+  "maxAltitude": "15,200 ft (Hemkund Sahib)",
+  "highlights": [
+    "More than 300 species of bloomed flowers in the Valley of Flowers National Park",
+    "Hemkund Sahib Gurudwara and Sarowar at 15,200 ft",
+    "The four Ganga confluences on the Badrinath road",
+    "Glimpse of the Saptarishi peaks"
+  ],
+  "departures": [],
+  "pickup": { "point": "Natraj Chowk / Tapovan Chowk (tentative)", "time": "06:30 AM" },
+  "pricing": {
+    "basis": "Rishikesh to Rishikesh",
+    "currency": "INR",
+    "options": [
+      { "label": "Triple occupancy", "price": 9500, "originalPrice": 11000, "tag": "Offer price", "gst": "+ 5% GST", "unit": "per person" },
+      { "label": "Double occupancy", "price": 11000, "originalPrice": 12500, "tag": "Offer price", "gst": "+ 5% GST", "unit": "per person" }
+    ],
+    "bookingAmount": 999,
+    "addons": [{ "label": "Backpack offloading (entire programme)", "price": 1000 }]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Rishikesh to Joshimath / Pipalkoti",
+      "meta": "253 km · 8 hours drive (approx.)",
+      "points": [
+        "The group will assemble at the pick-up point at 06:30 AM.",
+        "From Rishikesh to Joshimath/Pipalkoti we traverse the Badrinath road, with views of the four confluences of the Ganga — Devprayag, Rudraprayag, Karnaprayag and Nand Prayag — and the Alaknanda river flowing alongside.",
+        "Upon reaching Joshimath/Pipalkoti, we will have dinner and spend the night at our designated hotel."
+      ],
+      "notes": ["The pick-up point is Natraj Chowk / Tapovan Chowk (tentative)."]
+    },
+    {
+      "day": 2,
+      "title": "Joshimath / Pipalkoti to Pulna | Trek to Ghangaria",
+      "meta": "22 km, 1 hour drive · 9 km, 5 hours trek (approx.)",
+      "points": [
+        "After early morning breakfast, a small briefing session covers all the necessary details about the Valley of Flowers trek. We then head towards Pulna, the starting point of the trek.",
+        "From Pulna we trek toward Ghangaria village, nestled at an altitude of 9,800 ft. It takes almost five hours, walking along the river for most of the trek. Dhabas and shops line the trail for refills and refreshments.",
+        "Upon reaching Ghangaria village, we stay in the village and have dinner before retiring for the night."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Ghangaria to Valley of Flowers | Back to Ghangaria",
+      "meta": "10 km · 7 hours (approx.)",
+      "points": [
+        "Post breakfast, we head towards the Valley of Flowers National Park. The trek leader shares all trail details for the day.",
+        "The trail from Ghangaria gains a significant amount of altitude — from 9,600 ft to 11,500 ft — yet is relatively easy because of the flat walk.",
+        "At the forest check post you get tickets to enter the valley, and from there you witness more than 300 species of bloomed flowers. The valley stretches 6–7 km, ending at a glacier.",
+        "Since camping and eating aren't allowed in the valley, we head back to Ghangaria for dinner and the night."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Ghangaria to Hemkund Sahib | Back to Ghangaria",
+      "meta": "14 km · 9 hours (approx.)",
+      "points": [
+        "After breakfast, we trek to Hemkund Sahib, the world's highest Gurudwara at an altitude of 15,200 ft — gaining 4,000 ft in about seven hours.",
+        "The trail is a steep, stone-paved uphill route. Porters and mules can offload your baggage, and shops along the trail offer refreshments.",
+        "We pay our respects at the Hemkund Sahib Gurudwara and visit the Hemkund Sahib Sarowar, with a glimpse of the Saptarishi peaks.",
+        "Sip hot chai and have the khichdi served at the Gurudwara, then descend to Ghangaria for dinner and the night."
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Ghangaria to Pulna | Drive to Joshimath / Pipalkoti",
+      "meta": "9 km, 5 hours · 22 km, 1 hour drive (approx.)",
+      "points": [
+        "After early morning tea and breakfast, we descend to Pulna — the easiest part of the trek.",
+        "From Pulna we drive back to Joshimath/Pipalkoti.",
+        "We check into our designated lodgings for dinner and the night."
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Joshimath / Pipalkoti to Rishikesh",
+      "meta": "253 km · 8 hours drive (approx.)",
+      "points": [
+        "After morning tea, we start the return journey to Rishikesh, reaching by evening.",
+        "The group disassembles and parts ways with fond memories. End of tour."
+      ]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "2 nights in a hotel in Joshimath and 3 nights in a hotel in Ghangaria on a double / triple / quad sharing basis as per booking." },
+    { "label": "Transportation", "text": "Surface transfer from Rishikesh to Rishikesh." },
+    { "label": "Meals", "text": "All veg meals from Day 1 dinner to Day 6 morning tea." },
+    { "label": "Snacks", "text": "Morning / evening tea or coffee with light snacks." },
+    { "label": "Trek leader", "text": "Qualified and experienced trek leader and support staff." },
+    { "label": "Permits", "text": "All necessary fees and permits." },
+    { "label": "Safety equipment", "text": "Basic first-aid kit with oximeter and oxygen cylinder." },
+    { "label": "Guide ratio", "text": "1:10" },
+    { "label": "Others", "text": "Cloak room facility available at base camp for extra luggage." }
+  ],
+  "exclusions": [
+    "Meals during transit.",
+    "Insurance of any kind.",
+    "Charges for hot water at Ghangaria (Rs 60 per bucket).",
+    "Any fees and permits (for foreigners).",
+    "Unscheduled delay due to a landslide.",
+    "Cost escalation due to \"Force Majeure and Evacuation charges\".",
+    "Anything not mentioned explicitly in the above programme."
+  ],
+  "exclusionNotes": [
+    "You can apply for travel insurance prior to the trek.",
+    "Bag offloading cost is Rs 1,000 (maximum weight should not be more than 10 kg)."
+  ],
+  "policies": ["stay-guidelines"],
+  "packingList": "trek-standard",
+  "images": {
+    "cover": "/images/packages/valley-of-flowers-hemkund-sahib/cover.webp",
+    "gallery": [
+      "/images/packages/valley-of-flowers-hemkund-sahib/1.webp",
+      "/images/packages/valley-of-flowers-hemkund-sahib/2.webp",
+      "/images/packages/valley-of-flowers-hemkund-sahib/3.webp",
+      "/images/packages/valley-of-flowers-hemkund-sahib/4.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-valley-of-flowers-hemkund-sahib.pdf",
+  "map": {
+    "coords": [79.605, 30.728],
+    "route": [[79.567, 30.655], [79.574, 30.675], [79.58, 30.693], [79.592, 30.71], [79.605, 30.728]]
+  },
+  "featured": true,
+  "order": 2,
+  "source": { "file": "Valley Of Flowers🌼 & Hemkund Sahib Trek.pdf.pdf", "pages": 14 },
+  "reviewNotes": [
+    "Day 3 detailed heading says '7 Hours Drive'; the brief itinerary says a 7-hour trek — shown as '7 hours'.",
+    "The 'Things to keep in mind' pages mention Sarchu, Nubra, Pangong, Chandratal and a Delhi Volvo, which do not apply to this route.",
+    "No departure dates in the brochure.",
+    "Difficulty grade is not stated in the brochure."
+  ]
+}

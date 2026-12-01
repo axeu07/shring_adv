@@ -1,0 +1,151 @@
+{
+  "slug": "brahmatal",
+  "title": "Brahmatal Trek",
+  "shortTitle": "Brahmatal",
+  "region": "uttarakhand",
+  "location": "Lohajung, Uttarakhand",
+  "summary": "The Winter Wonderland — six days from Rishikesh to Lohajung, through oak forests to Bekaltal and the frozen Brahmatal lake, and up to the Brahmatal summit with views of Trishul and Nandaghunti.",
+  "duration": { "label": "6 Days", "days": 6 },
+  "startEnd": "Rishikesh to Rishikesh",
+  "bestSeason": "December – March",
+  "highlights": [
+    "Brahmatal summit views of Trishul and Nandaghunti",
+    "Camps beside Bekaltal and Brahmatal lakes",
+    "Telandi meadows that turn into snowfields in winter",
+    "Nainital and Almora on the horizon"
+  ],
+  "departures": [],
+  "pickup": { "point": "Natraj Chowk / Tapovan Chowk", "time": "6.30 AM (tentative)" },
+  "dropoff": { "time": "7.00 PM", "note": "It is recommended to book your return bus after 10.00 PM." },
+  "pricing": {
+    "basis": "Offer price for triple/quad occupancy",
+    "currency": "INR",
+    "options": [
+      { "label": "Lohajung to Lohajung", "price": 5500, "originalPrice": 8000, "gst": "+ 5% GST", "unit": "per person" },
+      { "label": "Rishikesh to Rishikesh", "price": 7500, "originalPrice": 9500, "gst": "+ 5% GST", "unit": "per person" }
+    ],
+    "bookingAmount": 1000,
+    "addons": [{ "label": "Backpack offloading (entire programme)", "price": 1400 }]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Drive from Rishikesh to Lohajung",
+      "meta": "260 km · 9 hours drive",
+      "stay": "Homestay",
+      "points": [
+        "The group will assemble at the pickup point at 06:00 AM, then head out for Lohajung.",
+        "En route, we pass through Devprayag, Rudraprayag and Karnaprayag.",
+        "Upon arrival in Lohajung, we check into our homestay.",
+        "Dinner followed by an overnight stay."
+      ],
+      "notes": ["Pickup point: Natraj Chowk / Tapovan Chowk. Timing: 6.30 AM (tentative)."]
+    },
+    {
+      "day": 2,
+      "title": "Trek from Lohajung to Bekaltal",
+      "meta": "4 km · 4 hours",
+      "stay": "Campstay",
+      "points": [
+        "After an early breakfast and tea, the trek leader holds a briefing on the trails.",
+        "We start the trek to Bekaltal. The entire trail is adorned by oak forests, and Bekaltal is nestled amidst lush greenery.",
+        "At the campsite, we spend some leisure time and enjoy group bonding activities.",
+        "Dinner followed by an overnight stay at Bekaltal Campsite."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Trek from Bekaltal to Brahmatal",
+      "meta": "7 km · 5 hours",
+      "stay": "Campstay",
+      "points": [
+        "After early morning tea and breakfast, we start our trek towards Brahmatal Lake.",
+        "The trail is lined with forests and traverses Telandi, a vast green land that transforms into snowfields in winter. A series of ascents and descents leads us to the lake.",
+        "We check into our campsite near the lake and relax by the lakeside with views of Nainital and Almora in the backdrop.",
+        "Dinner followed by an overnight stay at Brahmatal Campsite."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Trek to Brahmatal Summit",
+      "meta": "6 km · 5 hours",
+      "stay": "Campstay",
+      "points": [
+        "After an early breakfast, we trek to the Brahmatal summit, with views of Himalayan peaks — Trishul and Nandaghunti among the most prominent.",
+        "The entire trail is surrounded by the Garhwal Himalaya.",
+        "After some time at the summit, we trek down to the campsite.",
+        "Dinner followed by an overnight stay at Brahmatal Campsite."
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Back to Lohajung",
+      "meta": "7 km · 5 hours",
+      "stay": "Homestay",
+      "points": [
+        "After early morning tea and breakfast, we check out of our campsite.",
+        "We descend to Lohajung. At Malling we finally come out of the forests.",
+        "Upon reaching Lohajung, we check into our homestay.",
+        "Dinner followed by an overnight stay in Lohajung."
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Drive from Lohajung to Rishikesh",
+      "meta": "260 km · 9 hours drive",
+      "points": [
+        "After a sunrise in the hills, we freshen up and check out of our homestays.",
+        "We drive towards Rishikesh, where we go our separate ways with fond memories. End of trip."
+      ],
+      "notes": ["Drop-off timing: 7.00 PM. It is recommended to book your return bus after 10.00 PM."]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "2 nights in a hotel / homestay on a triple/quad sharing basis and 3 nights tented accommodation on a triple sharing basis." },
+    { "label": "Transportation", "text": "Surface transfer Rishikesh – Lohajung – Rishikesh by Sumo / Bolero / Tempo Traveller, non-A/C (depends on the number of travellers). If you choose the Lohajung to Lohajung package, transportation between Rishikesh and Lohajung is not included." },
+    { "label": "Meals", "text": "All meals from Day 1 dinner to Day 6 morning tea. Simple, nutritious vegetarian food on all days of the trek." },
+    { "label": "Snacks", "text": "Morning / evening tea or coffee with light snacks and soup while on the trek." },
+    { "label": "Camping logistics", "text": "Trekking tent, sleeping bags, mattresses, dining tent, kitchen tent and toilet tent." },
+    { "label": "Trek leader", "text": "Qualified and experienced trek leader and support staff." },
+    { "label": "Permits", "text": "All necessary fees and permits (for Indians)." },
+    { "label": "Trekking equipment", "text": "Gaiters, micro spikes and rope if required." },
+    { "label": "Safety equipment", "text": "Walkie-talkie, basic first-aid kit with oximeter, blood pressure monitor and oxygen cylinder." },
+    { "label": "Guide ratio", "text": "Local experienced guide (depends on the group size)." },
+    { "label": "Others", "text": "Cloak room facility available at base camp for extra luggage." }
+  ],
+  "exclusions": [
+    "Any expenses of a personal nature.",
+    "Meals during transit.",
+    "Insurance of any kind.",
+    "Unscheduled delay due to landslide.",
+    "Cost escalation due to \"Force Majeure and Evacuation charges\".",
+    "Anything not mentioned explicitly in the above programme."
+  ],
+  "exclusionNotes": [
+    "You can apply for travel insurance prior to the trek.",
+    "Bag offloading cost is Rs 1,400 (maximum weight should not be more than 10 kg)."
+  ],
+  "policies": ["trek-guidelines"],
+  "packingList": "trek-standard",
+  "images": {
+    "cover": "/images/packages/brahmatal/cover.webp",
+    "gallery": [
+      "/images/packages/brahmatal/1.webp",
+      "/images/packages/brahmatal/2.webp",
+      "/images/packages/brahmatal/3.webp",
+      "/images/packages/brahmatal/4.webp",
+      "/images/packages/brahmatal/5.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-brahmatal.pdf",
+  "map": { "coords": [79.6, 30.18] },
+  "featured": true,
+  "order": 5,
+  "source": { "file": "Brahmatal Trek.pdf", "pages": 14 },
+  "reviewNotes": [
+    "Cover phone number reads '800645998' (one digit short; likely 8006459998).",
+    "Cover spells the state 'Uttkakahand'.",
+    "Pages carry a different operator's logo ('No Limits Just Peaks').",
+    "Altitude and difficulty grade are not stated."
+  ]
+}

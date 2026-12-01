@@ -1,0 +1,112 @@
+{
+  "slug": "dayara-bugyal",
+  "title": "Dayara Bugyal Trek",
+  "shortTitle": "Dayara Bugyal",
+  "region": "uttarakhand",
+  "location": "Raithal, Uttarkashi, Uttarakhand",
+  "summary": "Four days from Dehradun to Raithal village and the high meadows of Dayara Bugyal, with views of Bandarpoonch, Black Peak and Draupadi ka Danda.",
+  "duration": { "label": "3 Nights / 4 Days", "days": 4, "nights": 3 },
+  "startEnd": "Dehradun to Dehradun",
+  "highlights": [
+    "Dayara Bugyal meadows and viewpoint",
+    "Views of Bandarpoonch, Black Peak and Draupadi ka Danda",
+    "Oak forests on the way to Chelapada",
+    "Himalayan hamlets around Uttarkashi"
+  ],
+  "departures": [],
+  "pickup": { "point": "Dehradun ISBT", "time": "7:30 AM" },
+  "pricing": {
+    "basis": "Dehradun to Dehradun",
+    "currency": "INR",
+    "options": [
+      { "label": "Triple occupancy", "price": 8000, "gst": "+ 5% GST", "unit": "per person" }
+    ],
+    "addons": [{ "label": "Backpack offloading (entire programme)", "price": 1000 }]
+  },
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Dehradun to Raithal",
+      "meta": "180 km · 7 hours",
+      "points": [
+        "The group will assemble at the pick-up point at 7:30 AM.",
+        "Drive from Dehradun to Raithal Village.",
+        "Check in to our designated homestay/hotel, followed by dinner and an overnight stay in Raithal Village."
+      ],
+      "notes": ["The pick-up point will be Dehradun ISBT."]
+    },
+    {
+      "day": 2,
+      "title": "Trek from Raithal to Chelapada via Gui",
+      "meta": "8 km · 6 hours",
+      "points": [
+        "After an early breakfast, we start our trek towards Chelapada.",
+        "The trail is adorned by oak forests and picturesque views. At Chelapada, we check into our campsites followed by lunch.",
+        "The rest of the day is at leisure, but trekkers are advised to go for an acclimatization walk.",
+        "Dinner followed by an overnight stay in camps."
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Chelapada to Dayara Bugyal | Back to Chelapada",
+      "meta": "12 km · 9 hours",
+      "points": [
+        "After an early breakfast, we head to the Dayara Bugyal viewpoint, which offers stunning views of Bandarpoonch, Black Peak, Draupadi ka Danda and more.",
+        "The trail runs through lush green meadows that open up to picturesque views of the Himalaya. We have a packed lunch at the Dayara Bugyal top.",
+        "After some time at the summit, we head back to the Chelapada campsite. The rest of the day is at leisure.",
+        "Dinner followed by an overnight stay in camps."
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Trek from Chelapada to Raithal | Drive to Dehradun",
+      "meta": "8 km, 6 hours · 180 km, 7 hours",
+      "points": [
+        "After an early breakfast, we check out of our campsite and descend towards Raithal Village.",
+        "We drive back to Dehradun via Uttarkashi, passing picturesque Himalayan hamlets.",
+        "Upon arrival in Dehradun, the group parts ways with fond memories of the trek."
+      ]
+    }
+  ],
+  "inclusions": [
+    { "label": "Accommodation", "text": "1 night in a hotel / homestay on a triple/quad sharing basis. 2 nights in a tent on a triple sharing basis." },
+    { "label": "Transportation", "text": "Surface transfer Dehradun – Raithal – Dehradun by Sumo / Bolero / Tempo Traveller (depends on the number of travellers)." },
+    { "label": "Meals", "text": "All meals from Day 1 dinner to Day 4 breakfast. Simple, nutritious vegetarian food on all days of the trek." },
+    { "label": "Snacks", "text": "Morning / evening tea or coffee with light snacks and soup while on the trek." },
+    { "label": "Camping logistics", "text": "Tent, sleeping bags, mattresses, dining tent, toilet tent." },
+    { "label": "Trek leader", "text": "Qualified and experienced trek leader and support staff." },
+    { "label": "Permits", "text": "All kinds of permits." },
+    { "label": "Safety equipment", "text": "Basic first-aid kit with oximeter and oxygen cylinder." },
+    { "label": "Guide ratio", "text": "1:10" }
+  ],
+  "exclusions": [
+    "5% GST.",
+    "Any expenses of a personal nature.",
+    "Meals during transit.",
+    "Insurance of any kind.",
+    "Unscheduled delay due to landslide.",
+    "Cost escalation due to \"Force Majeure and Evacuation charges\".",
+    "Anything not mentioned explicitly in the above programme."
+  ],
+  "policies": ["cancellation", "terms"],
+  "packingList": "dayara",
+  "images": {
+    "cover": "/images/packages/dayara-bugyal/cover.webp",
+    "gallery": [
+      "/images/packages/dayara-bugyal/1.webp",
+      "/images/packages/dayara-bugyal/2.webp",
+      "/images/packages/dayara-bugyal/3.webp"
+    ]
+  },
+  "brochure": "/brochures/shring-dayara-bugyal.pdf",
+  "map": { "coords": [78.56, 30.86] },
+  "featured": true,
+  "order": 6,
+  "source": { "file": "Dayara Bhugyal Trek.pdf", "pages": 12 },
+  "reviewNotes": [
+    "Spelled 'Dayara Bhugyal' on the cover and 'Dayara Bugyal' inside — the site uses 'Dayara Bugyal'.",
+    "The booking page lists a personal bank account and UPI numbers — intentionally not published on the website.",
+    "The cover shows Tripadvisor / Google / Facebook / ATOAI badges — not used on the site until verified.",
+    "No booking amount, departure dates, altitude or difficulty grade in the brochure."
+  ]
+}

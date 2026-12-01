@@ -1,0 +1,19 @@
+{
+  "bbox": {
+    "west": 68.6,
+    "east": 81.6,
+    "south": 23.6,
+    "north": 36.2
+  },
+  "projection": "web-mercator",
+  "width": 512,
+  "height": 574,
+  "maxElevation": 7567,
+  "mercator": {
+    "x0": 0.6905555555555556,
+    "x1": 0.7266666666666667,
+    "y0": 0.39199814664441973,
+    "y1": 0.4325080363690378
+  },
+  "source": "AWS Open Data Terrain Tiles (terrarium), zoom 7"
+}
