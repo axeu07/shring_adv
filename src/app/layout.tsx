@@ -14,18 +14,25 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} — Treks, Tours & Group Trips in the Himalaya`, template: `%s · ${SITE.name}` },
+  title: { default: "Shring Adventures | Uttarakhand, Himachal & Kashmir Treks", template: `%s · ${SITE.name}` },
   description: SITE.description,
   keywords: ["Shring Adventures", "treks in Uttarakhand", "Kedarkantha trek", "Valley of Flowers trek", "Brahmatal trek", "Kauri Pass trek", "Har Ki Dun trek", "Dayara Bugyal trek", "Chopta Chandrashila", "Rajasthan tour", "group trips India"],
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `${SITE.name} — Let's go beyond.`,
+    title: "Shring Adventures | Uttarakhand, Himachal & Kashmir Treks",
     description: SITE.description,
     images: [{ url: "/images/brand/og.jpg", width: 1200, height: 630, alt: "Shring Adventures" }],
     locale: "en_IN",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shring Adventures | Uttarakhand, Himachal & Kashmir Treks",
+    description: SITE.description,
+    images: ["/images/brand/og.jpg"],
+  },
+  icons: { icon: "/images/brand/badge.png", shortcut: "/images/brand/badge.png", apple: "/images/brand/badge.png" },
+  robots: { index: true, follow: true },
   alternates: { canonical: "/" },
 };
 
@@ -39,8 +46,10 @@ const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
   name: SITE.name,
+  description: SITE.description,
   slogan: SITE.philosophy,
   url: SITE.url,
+  logo: `${SITE.url}/images/brand/badge.png`,
   sameAs: [SITE.instagram],
   areaServed: ["Uttarakhand", "Himachal Pradesh", "Kashmir", "Rajasthan"],
 };

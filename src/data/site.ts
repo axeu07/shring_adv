@@ -6,8 +6,8 @@ export const SITE = {
   shortName: "Shring",
   philosophy: "More than trips. It's a community.",
   description:
-    "Treks, group trips, complete tour packages and customised holidays across Uttarakhand, Himachal, Kashmir and Rajasthan. More than trips — a community.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shringadventures.com",
+    "Explore Uttarakhand, Himachal Pradesh and Kashmir with Shring Adventures. Discover Himalayan treks, adventure activities, customized tour packages and more.",
+  url: "https://shringadventures.com",
   whatsapp: "https://wa.me/message/DDRU6H5CKFG4B1",
   instagram: "https://www.instagram.com/shringadventures/",
   instagramHandle: "@shringadventures",
