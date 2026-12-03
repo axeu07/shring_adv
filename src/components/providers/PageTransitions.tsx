@@ -7,8 +7,17 @@ import { usePathname } from "next/navigation";
  * `startPageTransition` snapshots the current page, triggers navigation and
  * resolves once the new route has committed, letting the browser morph any
  * element whose `view-transition-name` matches across pages (e.g. `exp-hero`).
+ *
+ * While a view transition is pending the page is frozen, so the wait is capped tightly:
+ * a prefetched route commits well inside the budget; a slow one simply finishes without
+ * the morph instead of leaving the screen stuck.
  */
 let pending: (() => void) | null = null;
+
+/** Max time the screen may stay frozen waiting for the next route. */
+const NAV_BUDGET_MS = 450;
+/** Max extra time to let the destination hero photo decode so the morph lands on a picture. */
+const DECODE_BUDGET_MS = 180;
 
 export function startPageTransition(navigate: () => void, sharedEl?: HTMLElement | null, name = "exp-hero") {
   const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } };
@@ -21,7 +30,7 @@ export function startPageTransition(navigate: () => void, sharedEl?: HTMLElement
   const t = doc.startViewTransition(
     () =>
       new Promise<void>((resolve) => {
-        const timeout = window.setTimeout(() => { pending = null; resolve(); }, 1200);
+        const timeout = window.setTimeout(() => { pending = null; resolve(); }, NAV_BUDGET_MS);
         pending = () => { window.clearTimeout(timeout); resolve(); };
         navigate();
       })
@@ -36,8 +45,12 @@ export function PageTransitionListener() {
     if (!pending) return;
     const done = pending;
     pending = null;
-    // wait a frame so the new page has painted its shared element
-    requestAnimationFrame(() => done());
+    // Give the new hero image a brief chance to decode (it was usually warmed on hover),
+    // then wait a frame so the new page has painted its shared element.
+    const hero = document.querySelector<HTMLImageElement>('[style*="exp-hero"] img');
+    const decoded = hero && !hero.complete ? hero.decode().catch(() => {}) : Promise.resolve();
+    const cap = new Promise<void>((r) => setTimeout(r, DECODE_BUDGET_MS));
+    Promise.race([decoded, cap]).then(() => requestAnimationFrame(() => done()));
   }, [pathname]);
   return null;
 }

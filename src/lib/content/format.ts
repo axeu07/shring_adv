@@ -10,12 +10,13 @@ export const kindLabel = (k: PackageKind) => (k === "trek" ? "Trek" : "Tour");
 export type PackageSummary = Pick<
   TravelPackage,
   "slug" | "title" | "shortTitle" | "kind" | "region" | "location" | "summary" | "duration" | "maxAltitude" | "bestSeason" | "departures" | "fromPrice" | "map"
-> & { cover: string };
+> & { cover: string; hero: string };
 
 export const toSummary = (p: TravelPackage): PackageSummary => ({
   slug: p.slug, title: p.title, shortTitle: p.shortTitle, kind: p.kind, region: p.region, location: p.location,
   summary: p.summary, duration: p.duration, maxAltitude: p.maxAltitude, bestSeason: p.bestSeason,
-  departures: p.departures, fromPrice: p.fromPrice, map: p.map, cover: p.images.cover,
+  departures: p.departures, fromPrice: p.fromPrice, map: p.map, cover: p.images.thumb ?? p.images.cover,
+  hero: p.images.cover,
 });
 
 /** "From ₹5,500" or "Price on request" — never invents a price. */

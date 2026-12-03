@@ -135,6 +135,7 @@
   "policies": ["rajasthan-handbook"],
   "images": {
     "cover": "/images/packages/rajasthan/cover.webp",
+    "thumb": "/images/packages/rajasthan/thumb.webp",
     "gallery": [
       "/images/packages/rajasthan/1.webp",
       "/images/packages/rajasthan/2.webp",

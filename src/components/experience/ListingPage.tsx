@@ -19,7 +19,7 @@ export function ListingPage({ eyebrow, title, intro, image, imageAlt, packages }
     <>
       <section className="relative flex h-[62svh] min-h-[440px] items-end overflow-hidden bg-charcoal text-white">
         <div data-parallax="0.18" className="absolute -inset-y-[10%] inset-x-0">
-          <Image src={image} alt={imageAlt} fill priority sizes="100vw" quality={70} className="animate-[heroIn_2.2s_cubic-bezier(0.22,1,0.36,1)_both] object-cover" />
+          <Image src={image} alt={imageAlt} fill priority sizes="100vw" quality={70} className="animate-[heroIn_1.4s_cubic-bezier(0.22,1,0.36,1)_both] object-cover" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,16,15,0.55)_0%,rgba(10,16,15,0.15)_40%,rgba(10,16,15,0.8)_100%)]" />
         <div className="container-x relative pb-12 md:pb-16">

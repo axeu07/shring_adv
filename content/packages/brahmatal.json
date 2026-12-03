@@ -129,6 +129,7 @@
   "packingList": "trek-standard",
   "images": {
     "cover": "/images/packages/brahmatal/cover.webp",
+    "thumb": "/images/packages/brahmatal/thumb.webp",
     "gallery": [
       "/images/packages/brahmatal/1.webp",
       "/images/packages/brahmatal/2.webp",

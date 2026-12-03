@@ -8,14 +8,16 @@ import { SITE } from "@/data/site";
 import { getLenis } from "@/components/providers/SmoothScroll";
 
 /** Art-directed layer: small portrait crop on phones, full frame on wider screens. */
-function Layer({ desktop, mobile, alt, className, sizesDesktop, sizesMobile }: {
+function Layer({ desktop, mobile, alt, className, sizesDesktop, sizesMobile, unoptimized }: {
   desktop: { src: string; w: number; h: number }; mobile: { src: string; w: number; h: number }; alt: string; className: string; sizesDesktop: string; sizesMobile: string;
+  /** Serve the pre-sized WebP as-is (Next's AVIF re-encode darkens/warms some alpha layers). */
+  unoptimized?: boolean;
 }) {
-  const d = getImageProps({ src: desktop.src, width: desktop.w, height: desktop.h, alt, sizes: sizesDesktop, quality: 72, priority: true });
-  const m = getImageProps({ src: mobile.src, width: mobile.w, height: mobile.h, alt, sizes: sizesMobile, quality: 72, priority: true });
+  const d = getImageProps({ src: desktop.src, width: desktop.w, height: desktop.h, alt, sizes: sizesDesktop, quality: 72, priority: true, unoptimized });
+  const m = getImageProps({ src: mobile.src, width: mobile.w, height: mobile.h, alt, sizes: sizesMobile, quality: 72, priority: true, unoptimized });
   return (
     <picture>
-      <source media="(min-width: 768px)" srcSet={d.props.srcSet} sizes={sizesDesktop} />
+      <source media="(min-width: 768px)" srcSet={d.props.srcSet ?? d.props.src} sizes={sizesDesktop} />
       {/* eslint-disable-next-line jsx-a11y/alt-text */}
       <img {...m.props} fetchPriority="high" decoding="async" className={className} />
     </picture>
@@ -151,19 +153,20 @@ export function Hero() {
         <div data-depth="0.55" className="absolute inset-0">
           <div className="hero-fg absolute -bottom-[3%]">
             <Layer
-              desktop={{ src: "/images/hero/foreground-snow.webp", w: 2000, h: 1560 }}
-              mobile={{ src: "/images/hero/foreground-snow-mobile.webp", w: 900, h: 1071 }}
+              desktop={{ src: "/images/hero/foreground-group.webp", w: 2000, h: 1560 }}
+              mobile={{ src: "/images/hero/foreground-group-mobile.webp", w: 900, h: 1071 }}
               alt="A Shring Adventures trekking group cheering on a snowy Himalayan ridge"
               sizesDesktop="82vw"
               sizesMobile="120vw"
               className="h-auto w-full"
+              unoptimized
             />
           </div>
         </div>
       </div>
 
       {/* near fog */}
-      <div data-l="fog" className="pointer-events-none absolute inset-x-0 -bottom-[6%] h-[42%] opacity-70">
+      <div data-l="fog" className="pointer-events-none absolute inset-x-0 -bottom-[6%] h-[42%] opacity-70 md:[mask-image:linear-gradient(90deg,#000_35%,transparent_55%)]">
         <div className="fog-breathe absolute inset-0 [--fog-max:0.85] [--fog-min:0.45]">
           <div data-depth="0.8" className="absolute -inset-x-[6%] inset-y-0 overflow-hidden">
             <div className="cloud-track" data-reverse style={{ backgroundImage: "url(/images/hero/cloud-near.webp)", ["--cloud-speed" as string]: "140s" }} />
@@ -172,8 +175,9 @@ export function Hero() {
       </div>
 
       {/* grade: warm key light + legibility */}
-      <div className="pointer-events-none absolute inset-0 mix-blend-soft-light [background:linear-gradient(180deg,#2c4a5a_0%,transparent_45%,#e08a4a_100%)] opacity-50" />
-      <div className="pointer-events-none absolute inset-0 [background:linear-gradient(180deg,rgba(10,16,20,0.5)_0%,rgba(10,16,20,0)_18%),linear-gradient(0deg,rgba(10,16,15,0.78)_0%,rgba(10,16,15,0.35)_32%,rgba(10,16,15,0)_55%)]" />
+      {/* (desktop: both fade out over the group on the right so it keeps the photo's true brightness) */}
+      <div className="pointer-events-none absolute inset-0 mix-blend-soft-light [background:linear-gradient(180deg,#2c4a5a_0%,transparent_45%,#e08a4a_100%)] opacity-50 md:[mask-image:linear-gradient(90deg,#000_30%,transparent_52%)]" />
+      <div className="pointer-events-none absolute inset-0 [background:linear-gradient(180deg,rgba(10,16,20,0.5)_0%,rgba(10,16,20,0)_18%),linear-gradient(0deg,rgba(10,16,15,0.78)_0%,rgba(10,16,15,0.35)_32%,rgba(10,16,15,0)_55%)] md:[mask-image:linear-gradient(90deg,#000_40%,transparent_56%)]" />
 
       {/* copy — readable from the first frame (never animated in) */}
       <div data-l="copy" className="container-x absolute inset-x-0 bottom-0 z-10 pb-[max(2.5rem,7svh)]">

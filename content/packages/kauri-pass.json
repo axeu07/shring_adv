@@ -129,6 +129,7 @@
   "packingList": "trek-standard",
   "images": {
     "cover": "/images/packages/kauri-pass/cover.webp",
+    "thumb": "/images/packages/kauri-pass/thumb.webp",
     "gallery": [
       "/images/packages/kauri-pass/1.webp",
       "/images/packages/kauri-pass/2.webp",

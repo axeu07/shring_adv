@@ -68,7 +68,7 @@ export default async function PackagePage({ params }: Params) {
       <section className="relative h-[82svh] min-h-[560px] overflow-hidden bg-charcoal text-white">
         <div className="absolute inset-0" style={{ viewTransitionName: "exp-hero" }}>
           <div data-parallax="0.16" className="absolute -inset-y-[8%] inset-x-0">
-          <Image src={pkg.images.cover} alt={`${pkg.title}, ${pkg.location}`} fill priority sizes="100vw" className="animate-[heroIn_2.2s_cubic-bezier(0.22,1,0.36,1)_both] object-cover" />
+          <Image src={pkg.images.cover} alt={`${pkg.title}, ${pkg.location}`} fill priority sizes="100vw" className="animate-[heroIn_1.4s_cubic-bezier(0.22,1,0.36,1)_both] object-cover" />
           </div>
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,16,15,0.55)_0%,rgba(10,16,15,0.1)_35%,rgba(10,16,15,0.2)_55%,rgba(10,16,15,0.85)_100%)]" />

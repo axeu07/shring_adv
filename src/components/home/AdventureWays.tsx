@@ -6,9 +6,9 @@ import { Split } from "@/components/ui/Split";
 import { CUSTOM_TRIP } from "@/lib/enquiry";
 
 const PANELS = [
-  { n: "01", title: "Trekking adventures", line: "Summits, snow trails and alpine meadows with trek leaders who know every turn.", image: "/images/site/panel-trekking.webp", alt: "Shring trekkers walking a snow trail through the forest on Kedarkantha", href: "/treks", cta: "View treks" },
-  { n: "02", title: "Complete tour packages", line: "Stays, transport and sightseeing, planned end to end — from Auli and Rishikesh to Rajasthan.", image: "/images/site/panel-tours.webp", alt: "Lake Pichola and its palaces in Udaipur, Rajasthan", href: "/tours", cta: "View tours" },
-  { n: "03", title: "Customised group trips", line: "Your friends, your dates, your pace — we shape the journey around you.", image: "/images/site/panel-groups.webp", alt: "A large Shring group celebrating together on the Brahmatal summit", href: "#contact", cta: "Plan a group trip", custom: true },
+  { n: "01", title: "Trekking adventures", line: "Summits, snow trails and alpine meadows with trek leaders who know every turn.", image: "/images/site/panel-trekking-tents.webp", alt: "Colourful Shring tents pitched on a snowy Himalayan campsite", href: "/treks", cta: "View treks" },
+  { n: "02", title: "Complete tour packages", line: "Stays, transport and sightseeing, planned end to end — from Auli and Rishikesh to Rajasthan.", image: "/images/site/panel-tours-auli.webp", alt: "A skier carving down the snow slopes of Auli", href: "/tours", cta: "View tours" },
+  { n: "03", title: "Customised group trips", line: "Your friends, your dates, your pace — we shape the journey around you.", image: "/images/site/panel-groups-snow.webp", alt: "A Shring group throwing snow in the air on a sunny winter trip", pos: "object-top", href: "#contact", cta: "Plan a group trip", custom: true },
 ] as const;
 
 function PanelInner({ p }: { p: (typeof PANELS)[number] }) {
@@ -17,7 +17,7 @@ function PanelInner({ p }: { p: (typeof PANELS)[number] }) {
       <div className="absolute inset-0 overflow-hidden rounded-[22px]">
         <div data-parallax="0.16" className="absolute -inset-y-[10%] inset-x-0">
           <div className="tilt-media absolute inset-0">
-            <Image src={p.image} alt={p.alt} fill sizes="(max-width: 768px) 84vw, 50vw" quality={70} className="object-cover transition-transform duration-[1.4s] ease-cinema group-hover:scale-[1.05]" />
+            <Image src={p.image} alt={p.alt} fill sizes="(max-width: 768px) 84vw, 50vw" quality={70} className={`object-cover ${"pos" in p ? p.pos : ""} transition-transform duration-[1.4s] ease-cinema group-hover:scale-[1.05]`} />
           </div>
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,20,18,0)_40%,rgba(14,20,18,0.78)_100%)]" />

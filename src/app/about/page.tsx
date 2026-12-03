@@ -18,7 +18,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="relative flex h-[70svh] min-h-[480px] items-end overflow-hidden bg-charcoal text-white">
-        <Image src="/images/site/panel-groups.webp" alt="A Shring Adventures group on the Brahmatal summit" fill priority sizes="100vw" className="animate-[heroIn_2.2s_cubic-bezier(0.22,1,0.36,1)_both] object-cover" />
+        <Image src="/images/site/panel-groups.webp" alt="A Shring Adventures group on the Brahmatal summit" fill priority sizes="100vw" className="animate-[heroIn_1.4s_cubic-bezier(0.22,1,0.36,1)_both] object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,16,15,0.5)_0%,rgba(10,16,15,0.15)_40%,rgba(10,16,15,0.85)_100%)]" />
         <div className="container-x relative pb-14">
           <p className="eyebrow mb-4 text-orange">About Shring</p>

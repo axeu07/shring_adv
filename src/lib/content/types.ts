@@ -59,7 +59,7 @@ export type PackageSource = {
   exclusionNotes?: string[];
   policies: string[];
   packingList?: string;
-  images: { cover: string; gallery: string[] };
+  images: { cover: string; /** Portrait card thumbnail; falls back to cover. */ thumb?: string; gallery: string[] };
   brochure: string;
   map: { coords: [number, number]; route?: [number, number][] };
   featured: boolean;

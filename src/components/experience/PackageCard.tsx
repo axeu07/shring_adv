@@ -11,7 +11,7 @@ import { kindLabel, priceLabel, type PackageSummary } from "@/lib/content/format
 export function PackageCard({ pkg, sizes = "(max-width: 768px) 78vw, 26vw", className = "", priority = false }: { pkg: PackageSummary; sizes?: string; className?: string; priority?: boolean }) {
   const meta = [pkg.duration.label, pkg.maxAltitude?.split(" (")[0] ?? pkg.bestSeason].filter(Boolean).join(" · ");
   return (
-    <TransitionLink href={`/packages/${pkg.slug}`} className={`press group block ${className}`} aria-label={`${pkg.title} — ${pkg.location}`}>
+    <TransitionLink href={`/packages/${pkg.slug}`} preloadImage={pkg.hero} className={`press group block ${className}`} aria-label={`${pkg.title} — ${pkg.location}`}>
       <div data-tilt className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-ivory-deep">
         <div data-shared className="absolute inset-0">
           <div className="tilt-media absolute inset-0">

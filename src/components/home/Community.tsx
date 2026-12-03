@@ -8,11 +8,11 @@ import { getReviewQuotes, getReviewVideos } from "@/lib/content/reviews";
 
 /** Authentic #SAfam photographs taken from the client's brochures. */
 const GALLERY = [
-  { src: "/images/gallery/safam-1.webp", alt: "A large Shring group with the Indian flag and Kedarkantha Summit banner", caption: "Kedarkantha summit", span: "col-span-6 md:col-span-5 md:row-span-2", aspect: "aspect-[4/5] md:aspect-auto md:h-full" },
-  { src: "/images/site/community-2.webp", alt: "Shring travellers in helmets and life jackets before rafting in Rishikesh", caption: "Rafting, Rishikesh", span: "col-span-6 md:col-span-4", aspect: "aspect-[4/5] md:aspect-[4/3]" },
-  { src: "/images/gallery/safam-3.webp", alt: "Trekkers holding a Chopta Chandrashila banner in the snow", caption: "Chandrashila", span: "col-span-12 md:col-span-3", aspect: "aspect-[16/10] md:aspect-[3/4]" },
-  { src: "/images/site/community-3.webp", alt: "Four friends holding a Shring Adventures banner in the Valley of Flowers", caption: "Valley of Flowers", span: "col-span-6 md:col-span-3", aspect: "aspect-square md:aspect-[3/4]" },
-  { src: "/images/gallery/safam-2.webp", alt: "Shring group with their banner in front of Tungnath temple", caption: "Tungnath", span: "col-span-6 md:col-span-4", aspect: "aspect-square md:aspect-[4/3]" },
+  { src: "/images/gallery/safam-1.webp", w: 1475, h: 1080, alt: "A large Shring group with the Indian flag and Kedarkantha Summit banner", caption: "Kedarkantha summit" },
+  { src: "/images/site/community-2.webp", w: 890, h: 550, alt: "Shring travellers in helmets and life jackets before rafting in Rishikesh", caption: "Rafting, Rishikesh" },
+  { src: "/images/gallery/safam-3.webp", w: 891, h: 1069, alt: "Trekkers holding a Chopta Chandrashila banner in the snow", caption: "Chandrashila" },
+  { src: "/images/site/community-3.webp", w: 880, h: 630, alt: "Four friends holding a Shring Adventures banner in the Valley of Flowers", caption: "Valley of Flowers" },
+  { src: "/images/gallery/safam-2.webp", w: 1024, h: 1010, alt: "Shring group with their banner in front of Tungnath temple", caption: "Tungnath" },
 ];
 
 const WHY = [
@@ -53,17 +53,12 @@ export function Community() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-12 gap-3 md:auto-rows-[minmax(0,1fr)] md:gap-4">
+        {/* Masonry: every photo keeps its natural shape — no cropping, no zoom. */}
+        <div className="columns-2 gap-3 md:columns-3 md:gap-4">
           {GALLERY.map((g, i) => (
-            <Reveal key={g.src} variant="img" delay={i * 90} as="figure" className={`group relative overflow-hidden rounded-[18px] ${g.span} ${g.aspect}`}>
-              <div className="absolute inset-0" data-tilt>
-                <div data-parallax="0.12" className="absolute -inset-y-[8%] inset-x-0">
-                  <div className="tilt-media absolute inset-0">
-                    <Image src={g.src} alt={g.alt} fill sizes="(max-width: 768px) 50vw, 40vw" quality={70} className="object-cover" />
-                  </div>
-                </div>
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-charcoal/65 px-3 py-1 text-[0.72rem] text-white">{g.caption}</figcaption>
-              </div>
+            <Reveal key={g.src} variant="img" delay={i * 90} as="figure" className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[18px] md:mb-4">
+              <Image src={g.src} alt={g.alt} width={g.w} height={g.h} sizes="(max-width: 768px) 50vw, 33vw" quality={80} className="block h-auto w-full" />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-charcoal/65 px-3 py-1 text-[0.72rem] text-white">{g.caption}</figcaption>
             </Reveal>
           ))}
         </div>

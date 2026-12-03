@@ -83,6 +83,7 @@
   "policies": [],
   "images": {
     "cover": "/images/packages/chopta-chandrashila/cover.webp",
+    "thumb": "/images/packages/chopta-chandrashila/thumb.webp",
     "gallery": [
       "/images/packages/chopta-chandrashila/1.webp",
       "/images/packages/chopta-chandrashila/2.webp",

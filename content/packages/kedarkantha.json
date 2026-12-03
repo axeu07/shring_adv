@@ -115,6 +115,7 @@
   "packingList": "trek-standard",
   "images": {
     "cover": "/images/packages/kedarkantha/cover.webp",
+    "thumb": "/images/packages/kedarkantha/thumb.webp",
     "gallery": [
       "/images/packages/kedarkantha/1.webp",
       "/images/packages/kedarkantha/2.webp",

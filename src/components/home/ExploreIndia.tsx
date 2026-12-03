@@ -217,7 +217,7 @@ export function ExploreIndia({ packages }: { packages: PackageSummary[] }) {
                             <span className="block text-[0.8rem] text-ivory/50">{kindLabel(e.kind)} · {e.duration.label} · {priceLabel(e)}</span>
                           </span>
                         </button>
-                        <TransitionLink href={`/packages/${e.slug}`} aria-label={`Explore ${e.title}`} className="press grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 hover:border-orange hover:bg-orange">
+                        <TransitionLink href={`/packages/${e.slug}`} preloadImage={e.hero} aria-label={`Explore ${e.title}`} className="press grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 hover:border-orange hover:bg-orange">
                           <ArrowUpRight />
                         </TransitionLink>
                       </div>
