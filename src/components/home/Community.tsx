@@ -15,23 +15,28 @@ const GALLERY = [
   { src: "/images/gallery/safam-2.webp", w: 1024, h: 1010, alt: "Shring group with their banner in front of Tungnath temple", caption: "Tungnath" },
 ];
 
-const WHY = [
-  {
-    n: "01",
-    title: "Local expertise",
-    text: "Every trek runs with a qualified, experienced trek leader, support staff and local guides who know these trails — and a trip captain who stays with the group throughout.",
-  },
-  {
-    n: "02",
-    title: "Safety on the trail",
-    text: "Walkie-talkies, first-aid kits with oximeter, blood-pressure monitor and oxygen cylinder, and micro spikes and gaiters on winter treks. Guide ratios as close as 1:10.",
-  },
-  {
-    n: "03",
-    title: "A real community",
-    text: "More than trips — #SAfam. Small, shared journeys where strangers become friends, and every camp follows Leave No Trace.",
-  },
-];
+const TICKER = ["Unmatched quality", "Expert guidance", "Complete safety", "Worth every step", "#SAfam"];
+
+/** Slowly spinning circular stamp: text on a circle path around a mountain mark. */
+function WhyBadge() {
+  return (
+    <div aria-hidden className="why-badge relative hidden h-[150px] w-[150px] shrink-0 md:block lg:h-[180px] lg:w-[180px]">
+      <svg viewBox="0 0 200 200" className="why-badge-ring absolute inset-0 h-full w-full">
+        <defs>
+          <path id="why-badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+        </defs>
+        <text className="fill-charcoal font-display text-[15px] font-semibold uppercase tracking-[0.32em]">
+          <textPath href="#why-badge-circle" textLength="486" lengthAdjust="spacing">Not the cheapest · The best · </textPath>
+        </text>
+      </svg>
+      <span className="absolute inset-[30%] grid place-items-center rounded-full bg-orange text-white shadow-[0_12px_30px_-8px_rgb(255_80_28/0.6)]">
+        <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round">
+          <path d="M2.5 19.5 9 8l4 6.5 2.5-3.5 6 8.5Z" /><path d="m7.4 10.8 1.6 1.4 1.5-1.3" />
+        </svg>
+      </span>
+    </div>
+  );
+}
 
 /** Section 5 — The Shring Community */
 export function Community() {
@@ -65,18 +70,50 @@ export function Community() {
 
         <StoryReel videos={getReviewVideos()} quotes={getReviewQuotes()} />
 
-        <div className="mt-20 grid gap-10 border-t border-charcoal/10 pt-12 md:mt-28 md:grid-cols-12">
-          <Reveal className="md:col-span-3">
-            <h3 className="font-display text-[1.6rem] font-semibold tracking-[-0.03em]">Why Shring</h3>
-          </Reveal>
-          <div className="grid gap-10 sm:grid-cols-3 md:col-span-9">
-            {WHY.map((w, i) => (
-              <Reveal key={w.n} delay={i * 110}>
-                <span className="text-[0.8rem] tracking-[0.18em] text-orange">{w.n}</span>
-                <h4 className="mt-3 font-display text-[1.15rem] font-semibold">{w.title}</h4>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-charcoal/70">{w.text}</p>
+        <div className="why-shring relative mt-20 border-t border-charcoal/10 pt-14 md:mt-28 md:pt-20">
+          <div className="flex items-start justify-between gap-6">
+            <h3 data-split className="split why-title" aria-label="Why Shring?">
+              <span className="w" aria-hidden style={{ ["--wi" as string]: 0 }}><span className="why-outline">Why</span></span>{" "}
+              <span className="w" aria-hidden style={{ ["--wi" as string]: 1 }}><span className="why-shine">Shring?</span></span>
+            </h3>
+            <WhyBadge />
+          </div>
+
+          {/* Ticker of what we stand for */}
+          <div aria-hidden className="why-marquee -mx-[var(--gutter)] mt-10 overflow-hidden border-y border-charcoal/10 py-4 md:mt-14">
+            <div className="why-marquee-track flex w-max">
+              {[0, 1].map((k) => (
+                <div key={k} className="flex shrink-0 items-center">
+                  {TICKER.map((t) => (
+                    <span key={t} className="flex items-center whitespace-nowrap font-display text-[clamp(1.1rem,2vw,1.6rem)] font-semibold tracking-[-0.02em]">
+                      <span className="px-6 md:px-9">{t}</span>
+                      <span className="text-orange">✦</span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12">
+            <Reveal className="md:col-span-7">
+              <p className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
+                <span aria-hidden className="why-wave mr-2 inline-block">✋</span>We don&rsquo;t aim to be the cheapest&mdash;we aim to be{" "}
+                <span className="why-underline">the best.</span>
+              </p>
+            </Reveal>
+            <div className="grid gap-6 md:col-span-5 md:pt-2">
+              <Reveal delay={140}>
+                <p className="border-l-2 border-orange pl-5 text-[1.02rem] leading-relaxed text-charcoal/70">
+                  At <strong className="font-semibold text-charcoal">Shring Adventures</strong>, we focus on delivering unmatched quality, expert guidance, and complete safety in the Himalayas. Because real adventures aren&rsquo;t meant to be cheap &ndash; they&rsquo;re meant to be worth it. 🏔️
+                </p>
               </Reveal>
-            ))}
+              <Reveal delay={260}>
+                <p className="border-l-2 border-charcoal/15 pl-5 text-[1.02rem] leading-relaxed text-charcoal/70">
+                  Every trek with us is more than just reaching the summit &ndash; it&rsquo;s about the journey, the people, and the strength you discover along the way. 🏔️✨
+                </p>
+              </Reveal>
+            </div>
           </div>
         </div>
       </div>

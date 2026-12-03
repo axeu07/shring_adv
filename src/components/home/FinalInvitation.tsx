@@ -19,12 +19,13 @@ export function FinalInvitation({ trips }: { trips: string[] }) {
         {/* Atmosphere: slow push-in on the campsite, setting sun, drifting mist */}
         <div className="absolute inset-0 -z-10">
           <div data-parallax="0.14" className="absolute -inset-y-[8%] inset-x-0">
-            <div className="ken-burns absolute inset-0 will-change-transform">
-              <Image src="/images/site/final-campsite.webp" alt="Shring tents beside the Bekaltal lake at dusk" fill sizes="100vw" quality={65} className="object-cover" />
+            {/* No Ken Burns zoom here: keeps the snow ridge photo crisp */}
+            <div className="absolute inset-0">
+              <Image src="/images/site/final-snow-ridge.webp" alt="Snow-covered Himalayan ridge with pine trees under a blue sky" fill sizes="100vw" quality={80} className="object-cover object-[50%_40%]" />
             </div>
           </div>
           <div aria-hidden className="absolute left-[72%] top-[8%] h-[38vmin] w-[38vmin] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,170,90,0.75)_0%,rgba(255,110,40,0.35)_35%,transparent_70%)] mix-blend-screen" data-parallax="0.6" />
-          <div className="fog-breathe pointer-events-none absolute inset-x-0 top-[30%] h-[40%] overflow-hidden opacity-40 [--fog-max:0.45] [--fog-min:0.2]">
+          <div className="fog-breathe pointer-events-none absolute inset-x-0 top-[30%] h-[40%] overflow-hidden opacity-20 [--fog-max:0.25] [--fog-min:0.1]">
             <div className="cloud-track" style={{ backgroundImage: "url(/images/hero/cloud-near.webp)", ["--cloud-speed" as string]: "180s" }} />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,20,19,0.5)_0%,rgba(40,22,18,0.35)_40%,rgba(14,20,19,0.94)_100%)]" />
@@ -50,7 +51,7 @@ export function FinalInvitation({ trips }: { trips: string[] }) {
             </div>
 
             <div className="lg:col-span-6 lg:col-start-7">
-              <div id="plan-form" className="rounded-[22px] bg-charcoal/80 p-6 ring-1 ring-white/10 md:p-8">
+              <div id="plan-form" className="rounded-[22px] bg-charcoal/70 p-6 ring-1 ring-white/10 backdrop-blur-md md:p-8">
                 <h3 className="mb-6 font-display text-[1.25rem] font-semibold">Trip enquiry</h3>
                 <EnquiryForm trips={trips} tone="dark" listen />
               </div>
@@ -58,7 +59,7 @@ export function FinalInvitation({ trips }: { trips: string[] }) {
           </div>
 
           {/* Footer */}
-          <footer className="mt-24 border-t border-white/10 pt-10 md:mt-32">
+          <footer className="mt-12 border-t border-white/10 pt-8 md:mt-14">
             <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
               <div className="max-w-xs">
                 <Image src="/images/brand/badge.png" alt="Shring Adventures" width={64} height={64} className="h-16 w-16" />

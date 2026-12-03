@@ -11,8 +11,8 @@ import type { Region, RegionId } from "@/data/regions";
 /* World dimensions */
 const WIDTH = 10;
 const DEPTH = WIDTH * TERRAIN_ASPECT;
-const V_EXAG = 0.065; // world units per km of elevation (≈ 8× vertical exaggeration — legible but natural)
-const SEG_X = 320; // ≈110k vertices — smooth relief without a long main-thread build
+const V_EXAG = TERRAIN_META.verticalExaggeration; // world units per km of elevation (≈5.5× — reads as real relief, not spikes)
+const SEG_X = 512; // ≈300k vertices for the silhouette; fine detail comes from the 4K normal map
 const SEG_Z = Math.round(SEG_X * TERRAIN_ASPECT);
 
 type HeightField = { data: Float32Array; w: number; h: number };
@@ -75,7 +75,29 @@ function makeEdgeFade() {
   return t;
 }
 
-function Terrain({ field }: { field: HeightField }) {
+type TerrainTextures = { map: THREE.Texture; normalMap: THREE.Texture };
+
+/** Loads the natural-colour and object-space normal textures built by scripts/build-assets.mjs. */
+function useTerrainTextures() {
+  const [tex, setTex] = useState<TerrainTextures | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const loader = new THREE.TextureLoader();
+    const load = (url: string) => new Promise<THREE.Texture>((res, rej) => loader.load(url, res, undefined, rej));
+    Promise.all([load("/terrain/color.webp"), load("/terrain/normal.webp")]).then(([map, normalMap]) => {
+      map.colorSpace = THREE.SRGBColorSpace;
+      normalMap.colorSpace = THREE.NoColorSpace;
+      if (alive) setTex({ map, normalMap });
+      else { map.dispose(); normalMap.dispose(); }
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  useEffect(() => () => { tex?.map.dispose(); tex?.normalMap.dispose(); }, [tex]);
+  return tex;
+}
+
+function Terrain({ field, textures }: { field: HeightField; textures: TerrainTextures }) {
+  const { gl } = useThree();
   const geometry = useMemo(() => {
     const g = new THREE.PlaneGeometry(WIDTH, DEPTH, SEG_X, SEG_Z);
     g.rotateX(-Math.PI / 2);
@@ -88,18 +110,26 @@ function Terrain({ field }: { field: HeightField }) {
     return g;
   }, [field]);
 
-  const [map, alphaMap] = useMemo(() => {
-    const tex = new THREE.TextureLoader().load("/terrain/relief.webp");
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
-    return [tex, makeEdgeFade()];
-  }, []);
+  const alphaMap = useMemo(() => makeEdgeFade(), []);
+  useEffect(() => {
+    const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
+    textures.map.anisotropy = textures.normalMap.anisotropy = aniso;
+    textures.map.needsUpdate = textures.normalMap.needsUpdate = true;
+  }, [gl, textures]);
 
-  useEffect(() => () => { geometry.dispose(); map.dispose(); alphaMap.dispose(); }, [geometry, map, alphaMap]);
+  useEffect(() => () => { geometry.dispose(); alphaMap.dispose(); }, [geometry, alphaMap]);
 
   return (
     <mesh geometry={geometry} receiveShadow={false}>
-      <meshStandardMaterial map={map} alphaMap={alphaMap} transparent roughness={0.95} metalness={0} />
+      <meshStandardMaterial
+        map={textures.map}
+        normalMap={textures.normalMap}
+        normalMapType={THREE.ObjectSpaceNormalMap}
+        alphaMap={alphaMap}
+        transparent
+        roughness={0.92}
+        metalness={0}
+      />
     </mesh>
   );
 }
@@ -208,16 +238,18 @@ export type TerrainSceneProps = {
 
 export default function TerrainScene({ experiences, region, selected, active, onSelectExperience, onReady, onFail }: TerrainSceneProps) {
   const field = useHeightField("/terrain/height.png");
+  const textures = useTerrainTextures();
+  const loaded = !!field && !!textures;
   // Cap resolution: never above 1.5× (and 1× once PerformanceMonitor sees frame drops).
   const [dpr, setDpr] = useState(() => Math.min(1.5, typeof window === "undefined" ? 1 : window.devicePixelRatio));
   const [started, setStarted] = useState(false);
 
-  useEffect(() => { if (field) onReady?.(); }, [field, onReady]);
-  useEffect(() => { if (active && field && !started) setStarted(true); }, [active, field, started]);
+  useEffect(() => { if (loaded) onReady?.(); }, [loaded, onReady]);
+  useEffect(() => { if (active && loaded && !started) setStarted(true); }, [active, loaded, started]);
 
   const sel = experiences.find((e) => e.slug === selected);
   const focus = useMemo(
-    () => (sel ? { lonlat: sel.map.coords, zoom: sel.map.route ? 1.1 : 1.6 } : { lonlat: region.focus, zoom: region.zoom }),
+    () => (sel ? { lonlat: sel.map.coords, zoom: sel.map.route ? 1.5 : 1.9 } : { lonlat: region.focus, zoom: region.zoom }),
     [sel, region]
   );
 
@@ -232,13 +264,15 @@ export default function TerrainScene({ experiences, region, selected, active, on
       onCreated={({ gl }) => { if (!gl.getContext()) onFail?.(); }}
     >
       <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} />
-      <ambientLight intensity={0.75} />
-      <hemisphereLight args={["#f6efe2", "#1d2c27", 0.6]} />
-      <directionalLight position={[-4, 6, -3]} intensity={1.5} color="#fff4e2" />
-      <fog attach="fog" args={["#20332d", 8, 22]} />
-      {field && (
+      {/* Low, warm late-afternoon sun from the west-northwest + cool sky fill = natural relief shading */}
+      <hemisphereLight args={["#dbe8f4", "#5a5642", 1.25]} />
+      <directionalLight position={[-6, 4.2, -2.2]} intensity={2.6} color="#ffe6c4" />
+      <directionalLight position={[4, 3, 5]} intensity={0.55} color="#b8cfe6" />
+      {/* aerial perspective: distant ranges fade into a soft blue-green haze */}
+      <fogExp2 attach="fog" args={["#5f7a78", 0.035]} />
+      {field && textures && (
         <>
-          <Terrain field={field} />
+          <Terrain field={field} textures={textures} />
           {experiences.filter((e) => e.map.route).map((e) => (
             <Route key={e.slug} field={field} points={e.map.route!} animate={selected === e.slug} />
           ))}

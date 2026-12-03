@@ -6,6 +6,8 @@ import { Logo } from "./Logo";
 import { Close, Instagram, Menu, WhatsApp } from "./Icons";
 import { NAV_LINKS, SITE } from "@/data/site";
 import { getLenis } from "@/components/providers/SmoothScroll";
+import { SiteSearch } from "./SiteSearch";
+import type { SearchItem } from "@/lib/content/search";
 
 /** Smoothly scrolls to in-page hashes on the homepage instead of hard-jumping. */
 function handleHash(e: React.MouseEvent, href: string, pathname: string, after?: () => void) {
@@ -24,7 +26,7 @@ function handleHash(e: React.MouseEvent, href: string, pathname: string, after?:
  * Scroll state is written straight to data attributes (one rAF per frame) — no React
  * re-render on scroll. Styling reacts via CSS: [data-solid], [data-hidden].
  */
-export function Navbar() {
+export function Navbar({ searchItems }: { searchItems: SearchItem[] }) {
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
@@ -71,8 +73,9 @@ export function Navbar() {
       <header ref={header} className="site-nav fixed inset-x-0 top-0 z-50">
         <nav className="container-x flex h-[68px] items-center justify-between md:h-[84px]" aria-label="Main">
           <Logo />
-          <div className="hidden items-center gap-10 md:flex">
-            <ul className="flex items-center gap-9 text-[0.95rem]">
+          <SiteSearch items={searchItems} className="mx-5 hidden max-w-[400px] flex-1 md:block lg:mx-10" />
+          <div className="hidden items-center gap-6 md:flex lg:gap-10">
+            <ul className="flex items-center gap-6 text-[0.95rem] lg:gap-9">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link
@@ -109,7 +112,10 @@ export function Navbar() {
             <Close />
           </button>
         </div>
-        <ul className="container-x mt-10 flex flex-1 flex-col gap-2">
+        <div className="menu-item container-x mt-6" style={{ ["--i" as string]: 0 }}>
+          <SiteSearch items={searchItems} variant="menu" onNavigate={() => setOpen(false)} />
+        </div>
+        <ul className="container-x mt-6 flex flex-1 flex-col gap-2">
           {NAV_LINKS.map((l, i) => (
             <li key={l.href} className="menu-item overflow-hidden" style={{ ["--i" as string]: i }}>
               <Link

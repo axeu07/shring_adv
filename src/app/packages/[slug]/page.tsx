@@ -9,6 +9,7 @@ import { regionById } from "@/data/regions";
 import { SITE } from "@/data/site";
 import { Disclosure } from "@/components/experience/Disclosure";
 import { EnquiryForm } from "@/components/experience/EnquiryForm";
+import { FormBackdrop } from "@/components/experience/FormBackdrop";
 import { PackageCard } from "@/components/experience/PackageCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageFooter } from "@/components/ui/PageFooter";
@@ -269,7 +270,8 @@ export default async function PackagePage({ params }: Params) {
                 </p>
               </div>
 
-              <div id="enquire" className="scroll-mt-28 rounded-[22px] bg-forest p-6 text-white md:p-7">
+              <div id="enquire" className="relative isolate scroll-mt-28 overflow-hidden rounded-[22px] bg-forest p-6 text-white md:p-7">
+                <FormBackdrop />
                 <h2 className="mb-5 font-display text-[1.25rem] font-semibold">Enquire</h2>
                 <EnquiryForm trips={all.map((p) => p.title)} defaultTrip={pkg.title} tone="dark" compact />
               </div>

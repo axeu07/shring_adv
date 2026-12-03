@@ -3,6 +3,7 @@ import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { Navbar } from "@/components/ui/Navbar";
+import { getSearchIndex } from "@/lib/content/search";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { PageTransitionListener } from "@/components/providers/PageTransitions";
 import { StoryDirector } from "@/components/story/StoryDirector";
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-orange focus:px-4 focus:py-2 focus:text-white">
           Skip to content
         </a>
-        <Navbar />
+        <Navbar searchItems={getSearchIndex()} />
         <SmoothScroll />
         <PageTransitionListener />
         <main id="main">{children}</main>

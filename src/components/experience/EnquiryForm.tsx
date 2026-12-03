@@ -59,7 +59,7 @@ export function EnquiryForm({ trips, defaultTrip = "", tone = "light", listen = 
 
   const dark = tone === "dark";
   const field = `w-full rounded-xl border px-4 py-3 text-[0.95rem] outline-none transition focus:border-orange focus:ring-2 focus:ring-orange/20 ${
-    dark ? "border-white/15 bg-white/[0.06] text-white placeholder:text-white/40" : "border-charcoal/12 bg-white text-charcoal placeholder:text-charcoal/40"
+    dark ? "border-white/20 bg-white/[0.08] text-white backdrop-blur-sm placeholder:text-white/45" : "border-charcoal/12 bg-white text-charcoal placeholder:text-charcoal/40"
   }`;
   const label = `mb-1.5 block text-[0.78rem] font-medium ${dark ? "text-white/70" : "text-charcoal/65"}`;
   const options = [...new Set([...trips, CUSTOM_TRIP, data.trip].filter(Boolean))];

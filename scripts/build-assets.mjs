@@ -175,68 +175,223 @@ async function clouds() {
 /* ---------- terrain (real DEM) ---------- */
 // Bounding box covering Kashmir → Rajasthan → Uttarakhand.
 export const BBOX = { west: 68.6, east: 81.6, south: 23.6, north: 36.2 };
-const Z = 7;
+
 const lon2x = (lon, z) => ((lon + 180) / 360) * 2 ** z;
 const lat2y = (lat, z) => { const r = (lat * Math.PI) / 180; return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z; };
 
+const ZT = 9; // DEM zoom for the detail textures (~250 m/px)
+const VEX = 0.045; // world units per km of elevation on the mesh (≈5.5× vertical exaggeration)
+const NORMAL_BOOST = 1.35; // normal-map relief is a bit stronger than the mesh, for crisp ridgelines
+const TEX = 4096; // colour / normal map size (square, ≤ 4096 so every GPU can sample it)
+const GEO_W = 1024; // height.png width (mesh + marker sampling)
+
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+/** Separable box blur (running sum), repeated `passes` times ≈ gaussian. */
+function blur(src, W, H, r, passes = 2) {
+  let a = Float32Array.from(src), b = new Float32Array(W * H);
+  for (let p = 0; p < passes; p++) {
+    for (let y = 0; y < H; y++) {
+      const o = y * W; let s = 0;
+      for (let x = -r; x <= r; x++) s += a[o + Math.min(W - 1, Math.max(0, x))];
+      for (let x = 0; x < W; x++) {
+        b[o + x] = s / (2 * r + 1);
+        s += a[o + Math.min(W - 1, x + r + 1)] - a[o + Math.max(0, x - r)];
+      }
+    }
+    for (let x = 0; x < W; x++) {
+      let s = 0;
+      for (let y = -r; y <= r; y++) s += b[Math.min(H - 1, Math.max(0, y)) * W + x];
+      for (let y = 0; y < H; y++) {
+        a[y * W + x] = s / (2 * r + 1);
+        s += b[Math.min(H - 1, y + r + 1) * W + x] - b[Math.max(0, y - r) * W + x];
+      }
+    }
+  }
+  return a;
+}
+
+/** Smooth 2D value noise + fbm, deterministic. */
+function valueNoise(seed) {
+  const hash = (x, y) => { let h = (x * 374761393 + y * 668265263 + seed * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const n = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+  return (x, y, oct = 4) => { let s = 0, amp = 0.5, f = 1, norm = 0; for (let o = 0; o < oct; o++) { s += n(x * f, y * f) * amp; norm += amp; amp *= 0.5; f *= 2.03; } return s / norm; };
+}
+
 async function terrain() {
   await fs.mkdir(TERRAIN, { recursive: true });
-  const x0 = lon2x(BBOX.west, Z), x1 = lon2x(BBOX.east, Z), y0 = lat2y(BBOX.north, Z), y1 = lat2y(BBOX.south, Z);
+  const x0 = lon2x(BBOX.west, ZT), x1 = lon2x(BBOX.east, ZT), y0 = lat2y(BBOX.north, ZT), y1 = lat2y(BBOX.south, ZT);
   const tx0 = Math.floor(x0), tx1 = Math.floor(x1), ty0 = Math.floor(y0), ty1 = Math.floor(y1);
-  const cols = tx1 - tx0 + 1, rows = ty1 - ty0 + 1;
-  const comps = [];
-  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
-    const buf = await fetchBuf(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${tx}/${ty}.png`, `dem-${Z}-${tx}-${ty}.png`);
-    comps.push({ input: buf, left: (tx - tx0) * 256, top: (ty - ty0) * 256 });
-  }
-  const mosaic = await sharp({ create: { width: cols * 256, height: rows * 256, channels: 3, background: "#000" } })
-    .composite(comps).removeAlpha().raw().toBuffer();
-  const MW = cols * 256;
-  const cx = Math.round((x0 - tx0) * 256), cy = Math.round((y0 - ty0) * 256);
-  const cw = Math.round((x1 - x0) * 256), ch = Math.round((y1 - y0) * 256);
-  const OUT = 512;
-  const OH = Math.round((OUT * ch) / cw);
-  // decode + resample (bilinear)
-  const elev = new Float32Array(OUT * OH);
-  const at = (x, y) => { const i = (y * MW + x) * 3; return mosaic[i] * 256 + mosaic[i + 1] + mosaic[i + 2] / 256 - 32768; };
-  let max = 0;
-  for (let j = 0; j < OH; j++) for (let i = 0; i < OUT; i++) {
-    const sx = cx + (i / (OUT - 1)) * (cw - 1), sy = cy + (j / (OH - 1)) * (ch - 1);
-    const ix = Math.floor(sx), iy = Math.floor(sy), fx = sx - ix, fy = sy - iy;
-    const e = at(ix, iy) * (1 - fx) * (1 - fy) + at(ix + 1, iy) * fx * (1 - fy) + at(ix, iy + 1) * (1 - fx) * fy + at(ix + 1, iy + 1) * fx * fy;
-    const v = Math.max(0, e);
-    elev[j * OUT + i] = v; if (v > max) max = v;
-  }
-  // 16-bit precision packed into R (high) + G (low) of an 8-bit PNG
-  const png = Buffer.alloc(OUT * OH * 3);
-  for (let k = 0; k < elev.length; k++) {
-    const q = Math.round((elev[k] / max) * 65535);
-    png[k * 3] = q >> 8; png[k * 3 + 1] = q & 255; png[k * 3 + 2] = 0;
-  }
-  await sharp(png, { raw: { width: OUT, height: OH, channels: 3 } }).png().toFile(path.join(TERRAIN, "height.png"));
+  const cols = tx1 - tx0 + 1, rows = ty1 - ty0 + 1, MW = cols * 256, MH = rows * 256;
 
-  // Shaded relief (2D fallback) with hypsometric tint
-  const R = Buffer.alloc(OUT * OH * 3);
-  const E = (i, j) => elev[Math.min(OH - 1, Math.max(0, j)) * OUT + Math.min(OUT - 1, Math.max(0, i))];
-  const tint = (e) => {
-    const stops = [[0, [196, 186, 150]], [300, [176, 172, 130]], [800, [110, 128, 92]], [2000, [62, 86, 66]], [3500, [120, 116, 104]], [4800, [214, 214, 210]], [6500, [250, 250, 250]]];
-    for (let s = 1; s < stops.length; s++) if (e <= stops[s][0]) { const [a, ca] = stops[s - 1], [b, cb] = stops[s]; const t = (e - a) / (b - a); return ca.map((c, k) => c + (cb[k] - c) * t); }
-    return stops.at(-1)[1];
+  // 1. Mosaic the terrarium tiles into one float elevation grid.
+  const mosaic = new Float32Array(MW * MH);
+  const jobs = [];
+  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) jobs.push([tx, ty]);
+  let next = 0, done = 0;
+  await Promise.all(Array.from({ length: 12 }, async () => {
+    while (next < jobs.length) {
+      const [tx, ty] = jobs[next++];
+      let buf;
+      for (let attempt = 0; ; attempt++) {
+        try { buf = await fetchBuf(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${ZT}/${tx}/${ty}.png`, `dem-${ZT}-${tx}-${ty}.png`); break; }
+        catch (e) { if (attempt > 3) throw e; await new Promise((r) => setTimeout(r, 1000 * (attempt + 1))); }
+      }
+      const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
+      const ox = (tx - tx0) * 256, oy = (ty - ty0) * 256, ch = info.channels;
+      for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
+        const i = (y * 256 + x) * ch;
+        mosaic[(oy + y) * MW + ox + x] = Math.max(0, data[i] * 256 + data[i + 1] + data[i + 2] / 256 - 32768);
+      }
+      if (++done % 50 === 0) console.log("dem tiles", done, "/", jobs.length);
+    }
+  }));
+
+  // 2. Resample the bbox crop onto a square TEX×TEX grid (u: west→east, v: north→south).
+  const cx = (x0 - tx0) * 256, cy = (y0 - ty0) * 256, cw = (x1 - x0) * 256, chh = (y1 - y0) * 256;
+  const sampleM = (sx, sy) => {
+    const ix = Math.min(MW - 2, Math.floor(sx)), iy = Math.min(MH - 2, Math.floor(sy)), fx = sx - ix, fy = sy - iy;
+    const a = mosaic[iy * MW + ix], b = mosaic[iy * MW + ix + 1], c = mosaic[(iy + 1) * MW + ix], d = mosaic[(iy + 1) * MW + ix + 1];
+    return a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy;
   };
-  for (let j = 0; j < OH; j++) for (let i = 0; i < OUT; i++) {
-    const dx = (E(i + 1, j) - E(i - 1, j)) / 2, dy = (E(i, j + 1) - E(i, j - 1)) / 2;
-    const k = 0.0016; const nx = -dx * k, ny = -dy * k; const nl = Math.hypot(nx, ny, 1);
-    const shade = Math.max(0, (nx * -0.6 + ny * -0.6 + 0.55) / nl) * 1.15;
-    const c = tint(E(i, j));
-    for (let ch2 = 0; ch2 < 3; ch2++) R[(j * OUT + i) * 3 + ch2] = Math.max(0, Math.min(255, c[ch2] * (0.35 + shade * 0.75)));
+  const N = TEX;
+  const elev = new Float32Array(N * N);
+  let max = 0;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const e = sampleM(cx + (i / (N - 1)) * cw, cy + (j / (N - 1)) * chh);
+    elev[j * N + i] = e; if (e > max) max = e;
   }
-  await sharp(R, { raw: { width: OUT, height: OH, channels: 3 } }).resize(OUT * 2).webp({ quality: 82 }).toFile(path.join(TERRAIN, "relief.webp"));
+  const aspect = chh / cw; // true mercator aspect (depth / width) of the map
+  console.log("dem grid", N, "max", Math.round(max));
 
-  const meta = { bbox: BBOX, projection: "web-mercator", width: OUT, height: OH, maxElevation: Math.round(max),
-    mercator: { x0: x0 / 2 ** Z, x1: x1 / 2 ** Z, y0: y0 / 2 ** Z, y1: y1 / 2 ** Z },
-    source: "AWS Open Data Terrain Tiles (terrarium), zoom " + Z };
+  // 3. Mesh heightfield (true aspect, 16-bit in R/G).
+  const GH = Math.round(GEO_W * aspect);
+  const soft = blur(elev, N, N, 1, 1);
+  const png = Buffer.alloc(GEO_W * GH * 3);
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GEO_W; i++) {
+    const sx = (i / (GEO_W - 1)) * (N - 1), sy = (j / (GH - 1)) * (N - 1);
+    const ix = Math.min(N - 2, Math.floor(sx)), iy = Math.min(N - 2, Math.floor(sy)), fx = sx - ix, fy = sy - iy;
+    const e = soft[iy * N + ix] * (1 - fx) * (1 - fy) + soft[iy * N + ix + 1] * fx * (1 - fy) + soft[(iy + 1) * N + ix] * (1 - fx) * fy + soft[(iy + 1) * N + ix + 1] * fx * fy;
+    const q = Math.round(Math.min(1, e / max) * 65535), k = (j * GEO_W + i) * 3;
+    png[k] = q >> 8; png[k + 1] = q & 255;
+  }
+  await sharp(png, { raw: { width: GEO_W, height: GH, channels: 3 } }).png({ compressionLevel: 9 }).toFile(path.join(TERRAIN, "height.png"));
+
+  // 4. Derived fields: slope, aspect, local relief (ambient occlusion) and regional elevation (rain shadow).
+  const latOfRow = (j) => { const yM = (y0 + (j / (N - 1)) * (y1 - y0)) / 2 ** ZT; return (Math.atan(Math.sinh(Math.PI * (1 - 2 * yM))) * 180) / Math.PI; };
+  const lonOfCol = (i) => BBOX.west + (i / (N - 1)) * (BBOX.east - BBOX.west);
+  const pxM = (j) => (40075016 * Math.cos((latOfRow(j) * Math.PI) / 180)) / (256 * 2 ** ZT) * (cw / (N - 1)); // ground metres per texel (x)
+  const pyRatio = (chh / (N - 1)) / (cw / (N - 1)); // texel height / width in mercator units
+  const E = (i, j) => elev[Math.min(N - 1, Math.max(0, j)) * N + Math.min(N - 1, Math.max(0, i))];
+
+  const valley = blur(elev, N, N, 6, 2);   // ~3 km neighbourhood
+  const basin = blur(elev, N, N, 28, 2);   // ~15 km neighbourhood
+  // regional mean elevation on a coarse grid, ~80 km radius → Tibetan plateau / Ladakh rain shadow
+  const C = 256, f = N / C, coarse = new Float32Array(C * C);
+  for (let j = 0; j < C; j++) for (let i = 0; i < C; i++) coarse[j * C + i] = elev[Math.floor((j + 0.5) * f) * N + Math.floor((i + 0.5) * f)];
+  const regional = blur(coarse, C, C, 6, 3);
+  const regionalAt = (i, j) => { const x = Math.min(C - 1.001, i / f), y = Math.min(C - 1.001, j / f), xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi; return regional[yi * C + xi] * (1 - fx) * (1 - fy) + regional[yi * C + xi + 1] * fx * (1 - fy) + regional[(yi + 1) * C + xi] * (1 - fx) * fy + regional[(yi + 1) * C + xi + 1] * fx * fy; };
+
+  const noise = valueNoise(11), fine = valueNoise(37), fields = valueNoise(53);
+  const P = {
+    snow: [238, 242, 247], snowShade: [208, 218, 232],
+    rock: [104, 98, 90], rockLight: [146, 138, 126],
+    aridRock: [156, 132, 104], aridLight: [190, 168, 134], aridDark: [118, 98, 80],
+    meadow: [112, 116, 76], meadowDry: [140, 130, 92],
+    conifer: [30, 50, 34], broadleaf: [48, 74, 42], foothill: [72, 92, 52],
+    farm: [104, 116, 70], farmDry: [150, 140, 98], sand: [212, 188, 142], sandDark: [184, 156, 112],
+  };
+
+  const color = Buffer.alloc(N * N * 3);
+  const normal = Buffer.alloc(N * N * 3);
+  const shade2d = Buffer.alloc(N * N * 3);
+  const dxW = 10 / (N - 1), dzW = (10 * aspect) / (N - 1); // world units per texel (mesh WIDTH = 10)
+  const k = (VEX * NORMAL_BOOST) / 1000;
+  const L = [-0.62, 0.62, -0.48]; { const l = Math.hypot(...L); L[0] /= l; L[1] /= l; L[2] /= l; }
+
+  for (let j = 0; j < N; j++) {
+    const mx = pxM(j), my = mx * pyRatio, lat = latOfRow(j);
+    for (let i = 0; i < N; i++) {
+      const idx = j * N + i, e = elev[idx];
+      const gx = (E(i + 1, j) - E(i - 1, j)) / 2, gy = (E(i, j + 1) - E(i, j - 1)) / 2; // m per texel, gy: towards south
+      const sx = gx / mx, sy = gy / my, grad = Math.hypot(sx, sy);
+      const slope = (Math.atan(grad) * 180) / Math.PI;
+      const north = grad > 0.02 ? sy / grad : 0; // +1 = face looks north (downhill to the north)
+
+      // object-space normal (x east, y up, z south)
+      let nx = -(gx * k) / dxW, nz = -(gy * k) / dzW, ny = 1;
+      const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+      normal[idx * 3] = Math.round((nx * 0.5 + 0.5) * 255);
+      normal[idx * 3 + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      normal[idx * 3 + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+
+      const lon = lonOfCol(i);
+      const nA = noise(i / 90, j / 90, 5), nB = fine(i / 9, j / 9, 3);
+      const reg = regionalAt(i, j);
+      const arid = Math.max(
+        smooth(3000, 4300, reg + (nA - 0.5) * 500),                                          // trans-Himalayan rain shadow
+        smooth(-0.4, 1.6, 75.6 - lon - (lat - 24) * 0.35) * smooth(31.2, 29.6, lat) * smooth(900, 300, e) // Thar desert
+      );
+      const relief = valley[idx] - e;  // >0 in gullies / valley floors
+      const bowl = basin[idx] - e;
+
+      // wet (monsoon side) land cover by altitude
+      // farmland on flat ground, forest wherever the land is rugged
+      const nF = fields(i / 14, j / 14, 4);
+      const farmland = mix3(P.farm, P.farmDry, 0.25 + 0.4 * smooth(0.3, 0.75, nF) + (nB - 0.5) * 0.15);
+      let forest = e < 1600 ? mix3(P.foothill, P.broadleaf, smooth(300, 1100, e) * (0.6 + 0.4 * nA)) : mix3(P.broadleaf, P.conifer, smooth(1600, 2600, e));
+      const rugged = smooth(4, 11, slope + (nA - 0.5) * 4) * smooth(2400, 1400, e) + smooth(1400, 2400, e);
+      let wet = mix3(farmland, forest, Math.min(1, rugged));
+      const treeline = 3650 + (nA - 0.5) * 500 + north * 180;
+      wet = mix3(wet, mix3(P.meadow, P.meadowDry, nB * 0.6), smooth(treeline - 250, treeline + 250, e));
+      wet = mix3(wet, mix3(P.rock, P.rockLight, nB), smooth(4300, 5000, e + (nA - 0.5) * 400));
+
+      // dry (desert / cold-desert) land cover
+      let dry;
+      if (e < 700) dry = mix3(P.sand, P.sandDark, smooth(0.3, 0.8, nA) * 0.7 + nB * 0.3);
+      else dry = mix3(mix3(P.aridDark, P.aridRock, smooth(0.25, 0.7, nA)), P.aridLight, smooth(0.55, 0.9, nB) * 0.6);
+      // green irrigated valley floors in Ladakh / Spiti
+      dry = mix3(dry, P.meadow, smooth(25, 120, bowl) * smooth(12, 4, slope) * smooth(4600, 3600, e) * 0.55);
+
+      let c = mix3(wet, dry, arid);
+
+      // bare rock on steep faces (cliffs hold little vegetation or snow)
+      const rockAmt = smooth(e > 2500 ? 22 : 30, e > 2500 ? 34 : 44, slope + (nB - 0.5) * 8);
+      c = mix3(c, mix3(arid > 0.5 ? P.aridDark : P.rock, P.rockLight, nB * 0.7), rockAmt * 0.85);
+
+      // snow: lower on shady north faces, higher in the dry rain shadow, thinner on cliffs
+      const snowline = 4600 + arid * 750 - north * 380 + (nA - 0.5) * 420;
+      let snow = smooth(snowline - 120, snowline + 320, e) * (1 - smooth(34, 52, slope) * 0.65);
+      snow = Math.min(1, snow * (0.85 + nB * 0.4));
+      c = mix3(c, mix3(P.snow, P.snowShade, Math.max(0, -nx) * 0.0 + smooth(0, 1, north) * 0.35), snow);
+
+      // ambient occlusion: darken gullies & valleys, lift ridges
+      const ao = 1 - smooth(0, 220, relief) * 0.28 - smooth(0, 900, bowl) * 0.12 + smooth(0, 160, -relief) * 0.08;
+      for (let q = 0; q < 3; q++) color[idx * 3 + q] = Math.max(0, Math.min(255, c[q] * ao));
+
+      // 2D fallback: same colours with baked hillshade
+      const lambert = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]);
+      const sh = 0.42 + lambert * 0.75;
+      for (let q = 0; q < 3; q++) shade2d[idx * 3 + q] = Math.max(0, Math.min(255, c[q] * ao * sh));
+    }
+    if (j % 512 === 0) console.log("texturing", j, "/", N);
+  }
+  const raw = { raw: { width: N, height: N, channels: 3 } };
+  await sharp(color, raw).webp({ quality: 80, smartSubsample: true }).toFile(path.join(TERRAIN, "color.webp"));
+  await sharp(normal, raw).webp({ quality: 72 }).toFile(path.join(TERRAIN, "normal.webp"));
+  await sharp(shade2d, raw).resize(2048, Math.round(2048 * aspect)).webp({ quality: 82 }).toFile(path.join(TERRAIN, "relief.webp"));
+
+  const meta = { bbox: BBOX, projection: "web-mercator", width: GEO_W, height: GH, maxElevation: Math.round(max), verticalExaggeration: VEX,
+    mercator: { x0: x0 / 2 ** ZT, x1: x1 / 2 ** ZT, y0: y0 / 2 ** ZT, y1: y1 / 2 ** ZT },
+    source: "AWS Open Data Terrain Tiles (terrarium), zoom " + ZT };
   await fs.writeFile(path.join(TERRAIN, "meta.json"), JSON.stringify(meta, null, 2));
-  console.log("terrain", OUT, OH, "max", Math.round(max));
+  console.log("terrain", GEO_W, GH, "max", Math.round(max));
 }
 
 const task = process.argv[2];

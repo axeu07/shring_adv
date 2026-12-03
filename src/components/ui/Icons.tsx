@@ -38,3 +38,6 @@ export const Minus = (p: P) => (
 export const Pin = (p: P) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden {...base} {...p}><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.4" /></svg>
 );
+export const Search = (p: P) => (
+  <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden {...base} {...p}><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+);
