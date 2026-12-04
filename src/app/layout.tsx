@@ -31,7 +31,8 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: ["/images/brand/og.jpg"],
   },
-  icons: { icon: "/images/brand/badge.png", shortcut: "/images/brand/badge.png", apple: "/images/brand/badge.png" },
+  // Icons come from Next.js file conventions in src/app (favicon.ico, icon.png, icon1.png, apple-icon.png;
+  // regenerate with `node scripts/build-favicons.mjs`). Setting `icons` here would silently override them.
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
 };

@@ -17,7 +17,7 @@ const empty: EnquiryData = { name: "", phone: "", trip: "", month: "", people: "
 
 /**
  * Enquiry form without a backend: it composes a WhatsApp-ready message, copies it to the
- * clipboard and opens the client's WhatsApp link (wa.me/message links can't prefill text).
+ * clipboard and opens the client's WhatsApp link (pre-filled with the site's standard greeting).
  * Swap `submit` for an API call when a CRM / admin panel exists.
  */
 export function EnquiryForm({ trips, defaultTrip = "", tone = "light", listen = false, compact = false }: Props) {

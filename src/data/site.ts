@@ -1,3 +1,6 @@
+/** Pre-filled text for every WhatsApp button on the site. */
+const WHATSAPP_MESSAGE = "Hey Shring Adventures! 🏔️ Ready for my next adventure. Let's plan my next Adventure.";
+
 /**
  * Verified brand information — from the client's Instagram profile and official brochures.
  */
@@ -8,7 +11,11 @@ export const SITE = {
   description:
     "Explore Uttarakhand, Himachal Pradesh and Kashmir with Shring Adventures. Discover Himalayan treks, adventure activities, customized tour packages and more.",
   url: "https://shringadventures.com",
-  whatsapp: "https://wa.me/message/DDRU6H5CKFG4B1",
+  /**
+   * Same number as the business short link wa.me/message/DDRU6H5CKFG4B1, which can't take ?text=.
+   * Uses api.whatsapp.com rather than wa.me: wa.me's redirect turns the emoji into "�".
+   */
+  whatsapp: `https://api.whatsapp.com/send?phone=918006459998&text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
   instagram: "https://www.instagram.com/shringadventures/",
   instagramHandle: "@shringadventures",
   /** Printed on the Valley of Flowers and Kauri Pass brochures. Other brochures show +91 96754 69998 — confirm the primary line. */
