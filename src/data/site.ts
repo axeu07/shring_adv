@@ -1,5 +1,5 @@
 /** Pre-filled text for every WhatsApp button on the site. */
-const WHATSAPP_MESSAGE = "Hey Shring Adventures! 🏔️ Ready for my next adventure. Let's plan my next Adventure.";
+const WHATSAPP_MESSAGE = "Hi Shring’s! 👋 I'd like to enquire about your trips.";
 
 /**
  * Verified brand information — from the client's Instagram profile and official brochures.
